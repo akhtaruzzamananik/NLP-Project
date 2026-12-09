@@ -1,0 +1,36 @@
+# Python & Virtual Environment
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Hugging Face & Torch Caches (kept on D: drive, never pushed)
+hf_cache/
+.cache/
+wandb/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large model weights & raw bulky archives (GitHub 100 MB limit safety)
+models/bert_finetuned/
+models/*.bin
+models/*.safetensors
+models/*.pt
+models/*.pth
+models/word2vec*.npy
+data/raw/
+*.zip
+*.tar.gz
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
