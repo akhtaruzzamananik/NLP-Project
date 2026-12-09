@@ -1,0 +1,970 @@
+{
+  "representative_cves": {
+    "LOW": {
+      "cve_id": "CVE-2025-3688",
+      "cwe_id": "CWE-79",
+      "cvss_v3": 2.4,
+      "true_severity": "LOW",
+      "confidence": 0.934,
+      "description": "A vulnerability, which was classified as problematic, was found in mirweiye Seven Bears Library CMS 2023. This affects an unknown part of the component Background Management Page. The manipulation leads to cross site scripting. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
+      "lemma_text": "vulnerability classified problematic found mirweiye seven bear library cm affect unknown part component background management page manipulation lead cross site scripting possible initiate attack remotely exploit disclosed public may used"
+    },
+    "MEDIUM": {
+      "cve_id": "CVE-2025-30893",
+      "cwe_id": "CWE-79",
+      "cvss_v3": 6.5,
+      "true_severity": "MEDIUM",
+      "confidence": 0.9851,
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in LeadConnector LeadConnector allows DOM-Based XSS. This issue affects LeadConnector: from n/a through 3.0.2.",
+      "lemma_text": "improper neutralization input web page generation cross_site scripting vulnerability leadconnector leadconnector allows dom based xss issue affect leadconnector through vernum"
+    },
+    "HIGH": {
+      "cve_id": "CVE-2025-26588",
+      "cwe_id": "CWE-79",
+      "cvss_v3": 7.1,
+      "true_severity": "HIGH",
+      "confidence": 0.9993,
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in NotFound TTT Crop allows Reflected XSS. This issue affects TTT Crop: from n/a through 1.0.",
+      "lemma_text": "improper neutralization input web page generation cross_site scripting vulnerability notfound ttt crop allows reflected xss issue affect ttt crop through vernum"
+    },
+    "CRITICAL": {
+      "cve_id": "CVE-2025-4465",
+      "cwe_id": "CWE-74",
+      "cvss_v3": 9.8,
+      "true_severity": "CRITICAL",
+      "confidence": 0.961,
+      "description": "A vulnerability was found in itsourcecode Gym Management System 1.0 and classified as critical. Affected by this issue is some unknown functionality of the file /ajax.php?action=save_schedule. The manipulation of the argument member_id leads to sql injection. The attack may be launched remotely. The exploit has been disclosed to the public and may be used.",
+      "lemma_text": "vulnerability found itsourcecode gym management system vernum classified critical affected issue unknown functionality file ajax php action save_schedule manipulation argument member_id lead sql injection attack may launched remotely exploit disclosed public may used"
+    }
+  },
+  "lime_case_studies": {
+    "LOW": {
+      "cve_id": "CVE-2025-3688",
+      "cwe_id": "CWE-79",
+      "cvss_v3": 2.4,
+      "confidence": 0.934,
+      "description": "A vulnerability, which was classified as problematic, was found in mirweiye Seven Bears Library CMS 2023. This affects an unknown part of the component Background Management Page. The manipulation leads to cross site scripting. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
+      "html_file": "outputs\\xai\\lime_low.html",
+      "top_features": [
+        {
+          "word": "problematic",
+          "weight": 0.2688
+        },
+        {
+          "word": "cross",
+          "weight": 0.185
+        },
+        {
+          "word": "scripting",
+          "weight": 0.1445
+        },
+        {
+          "word": "site",
+          "weight": 0.1382
+        },
+        {
+          "word": "classified",
+          "weight": 0.1045
+        },
+        {
+          "word": "remotely",
+          "weight": -0.1022
+        },
+        {
+          "word": "leads",
+          "weight": 0.092
+        },
+        {
+          "word": "found",
+          "weight": 0.0507
+        },
+        {
+          "word": "part",
+          "weight": -0.0411
+        },
+        {
+          "word": "attack",
+          "weight": -0.0297
+        }
+      ]
+    },
+    "MEDIUM": {
+      "cve_id": "CVE-2025-30893",
+      "cwe_id": "CWE-79",
+      "cvss_v3": 6.5,
+      "confidence": 0.9851,
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in LeadConnector LeadConnector allows DOM-Based XSS. This issue affects LeadConnector: from n/a through 3.0.2.",
+      "html_file": "outputs\\xai\\lime_medium.html",
+      "top_features": [
+        {
+          "word": "DOM",
+          "weight": 0.1177
+        },
+        {
+          "word": "Based",
+          "weight": 0.1111
+        },
+        {
+          "word": "Scripting",
+          "weight": 0.0982
+        },
+        {
+          "word": "issue",
+          "weight": -0.0625
+        },
+        {
+          "word": "Page",
+          "weight": 0.0481
+        },
+        {
+          "word": "Web",
+          "weight": 0.0437
+        },
+        {
+          "word": "through",
+          "weight": -0.0376
+        },
+        {
+          "word": "vulnerability",
+          "weight": 0.0371
+        },
+        {
+          "word": "Generation",
+          "weight": 0.0352
+        },
+        {
+          "word": "affects",
+          "weight": -0.0295
+        }
+      ]
+    },
+    "HIGH": {
+      "cve_id": "CVE-2025-26588",
+      "cwe_id": "CWE-79",
+      "cvss_v3": 7.1,
+      "confidence": 0.9993,
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in NotFound TTT Crop allows Reflected XSS. This issue affects TTT Crop: from n/a through 1.0.",
+      "html_file": "outputs\\xai\\lime_high.html",
+      "top_features": [
+        {
+          "word": "Reflected",
+          "weight": 0.4217
+        },
+        {
+          "word": "XSS",
+          "weight": 0.1796
+        },
+        {
+          "word": "NotFound",
+          "weight": 0.1757
+        },
+        {
+          "word": "Scripting",
+          "weight": -0.0784
+        },
+        {
+          "word": "allows",
+          "weight": 0.0727
+        },
+        {
+          "word": "issue",
+          "weight": 0.0711
+        },
+        {
+          "word": "Web",
+          "weight": -0.0411
+        },
+        {
+          "word": "site",
+          "weight": -0.0371
+        },
+        {
+          "word": "Input",
+          "weight": -0.0366
+        },
+        {
+          "word": "Page",
+          "weight": -0.025
+        }
+      ]
+    },
+    "CRITICAL": {
+      "cve_id": "CVE-2025-4465",
+      "cwe_id": "CWE-74",
+      "cvss_v3": 9.8,
+      "confidence": 0.961,
+      "description": "A vulnerability was found in itsourcecode Gym Management System 1.0 and classified as critical. Affected by this issue is some unknown functionality of the file /ajax.php?action=save_schedule. The manipulation of the argument member_id leads to sql injection. The attack may be launched remotely. The exploit has been disclosed to the public and may be used.",
+      "html_file": "outputs\\xai\\lime_critical.html",
+      "top_features": [
+        {
+          "word": "sql",
+          "weight": 0.2365
+        },
+        {
+          "word": "injection",
+          "weight": 0.1877
+        },
+        {
+          "word": "itsourcecode",
+          "weight": 0.1313
+        },
+        {
+          "word": "System",
+          "weight": 0.0802
+        },
+        {
+          "word": "php",
+          "weight": 0.0767
+        },
+        {
+          "word": "1",
+          "weight": 0.0744
+        },
+        {
+          "word": "remotely",
+          "weight": 0.0724
+        },
+        {
+          "word": "Gym",
+          "weight": 0.062
+        },
+        {
+          "word": "0",
+          "weight": 0.0614
+        },
+        {
+          "word": "critical",
+          "weight": 0.0579
+        }
+      ]
+    }
+  },
+  "linear_shap_top_features": [
+    {
+      "feature": "[Domain] has_xss",
+      "total_mean_abs_shap": 1.1248,
+      "by_class": {
+        "LOW": 0.2675,
+        "MEDIUM": 0.2206,
+        "HIGH": 0.0743,
+        "CRITICAL": 0.5624
+      }
+    },
+    {
+      "feature": "[Domain] has_sqli",
+      "total_mean_abs_shap": 0.6431,
+      "by_class": {
+        "LOW": 0.1769,
+        "MEDIUM": 0.1447,
+        "HIGH": 0.0947,
+        "CRITICAL": 0.2268
+      }
+    },
+    {
+      "feature": "[Domain] is_local",
+      "total_mean_abs_shap": 0.5116,
+      "by_class": {
+        "LOW": 0.1181,
+        "MEDIUM": 0.0867,
+        "HIGH": 0.051,
+        "CRITICAL": 0.2558
+      }
+    },
+    {
+      "feature": "[Domain] has_rce_code_exec",
+      "total_mean_abs_shap": 0.4709,
+      "by_class": {
+        "LOW": 0.1805,
+        "MEDIUM": 0.055,
+        "HIGH": 0.0988,
+        "CRITICAL": 0.1366
+      }
+    },
+    {
+      "feature": "[Domain] has_buffer_memory",
+      "total_mean_abs_shap": 0.4296,
+      "by_class": {
+        "LOW": 0.0579,
+        "MEDIUM": 0.1569,
+        "HIGH": 0.1395,
+        "CRITICAL": 0.0753
+      }
+    },
+    {
+      "feature": "[Domain] is_remote",
+      "total_mean_abs_shap": 0.3887,
+      "by_class": {
+        "LOW": 0.0953,
+        "MEDIUM": 0.0991,
+        "HIGH": 0.0425,
+        "CRITICAL": 0.1518
+      }
+    },
+    {
+      "feature": "[Domain] has_dos_crash",
+      "total_mean_abs_shap": 0.3836,
+      "by_class": {
+        "LOW": 0.0077,
+        "MEDIUM": 0.1022,
+        "HIGH": 0.0819,
+        "CRITICAL": 0.1918
+      }
+    },
+    {
+      "feature": "[Domain] word_count_log",
+      "total_mean_abs_shap": 0.3263,
+      "by_class": {
+        "LOW": 0.1632,
+        "MEDIUM": 0.0462,
+        "HIGH": 0.0449,
+        "CRITICAL": 0.072
+      }
+    },
+    {
+      "feature": "[Domain] has_path_file_upload",
+      "total_mean_abs_shap": 0.2873,
+      "by_class": {
+        "LOW": 0.1132,
+        "MEDIUM": 0.0304,
+        "HIGH": 0.0568,
+        "CRITICAL": 0.0868
+      }
+    },
+    {
+      "feature": "[Domain] is_unauthenticated",
+      "total_mean_abs_shap": 0.2712,
+      "by_class": {
+        "LOW": 0.1043,
+        "MEDIUM": 0.024,
+        "HIGH": 0.0073,
+        "CRITICAL": 0.1356
+      }
+    },
+    {
+      "feature": "[Domain] requires_auth_or_priv",
+      "total_mean_abs_shap": 0.2373,
+      "by_class": {
+        "LOW": 0.0721,
+        "MEDIUM": 0.0466,
+        "HIGH": 0.025,
+        "CRITICAL": 0.0937
+      }
+    },
+    {
+      "feature": "[Domain] has_info_disclosure",
+      "total_mean_abs_shap": 0.2175,
+      "by_class": {
+        "LOW": 0.0597,
+        "MEDIUM": 0.0466,
+        "HIGH": 0.0025,
+        "CRITICAL": 0.1087
+      }
+    },
+    {
+      "feature": "[Domain] has_csrf_ssrf",
+      "total_mean_abs_shap": 0.2144,
+      "by_class": {
+        "LOW": 0.0658,
+        "MEDIUM": 0.001,
+        "HIGH": 0.1062,
+        "CRITICAL": 0.0414
+      }
+    },
+    {
+      "feature": "xss issue",
+      "total_mean_abs_shap": 0.1626,
+      "by_class": {
+        "LOW": 0.0231,
+        "MEDIUM": 0.0399,
+        "HIGH": 0.0813,
+        "CRITICAL": 0.0182
+      }
+    },
+    {
+      "feature": "xss issue affect",
+      "total_mean_abs_shap": 0.1603,
+      "by_class": {
+        "LOW": 0.0204,
+        "MEDIUM": 0.0421,
+        "HIGH": 0.0801,
+        "CRITICAL": 0.0177
+      }
+    }
+  ],
+  "tree_shap_top_domain_features": [
+    {
+      "domain_feature": "has_xss",
+      "total_mean_abs_shap": 0.4292,
+      "by_class": {
+        "LOW": 0.0,
+        "MEDIUM": 0.0025,
+        "HIGH": 0.0177,
+        "CRITICAL": 0.409
+      }
+    },
+    {
+      "domain_feature": "acronym_count",
+      "total_mean_abs_shap": 0.1712,
+      "by_class": {
+        "LOW": 0.0926,
+        "MEDIUM": 0.0076,
+        "HIGH": 0.0594,
+        "CRITICAL": 0.0117
+      }
+    },
+    {
+      "domain_feature": "avg_word_len",
+      "total_mean_abs_shap": 0.1612,
+      "by_class": {
+        "LOW": 0.0936,
+        "MEDIUM": 0.0193,
+        "HIGH": 0.0239,
+        "CRITICAL": 0.0245
+      }
+    },
+    {
+      "domain_feature": "has_dos_crash",
+      "total_mean_abs_shap": 0.154,
+      "by_class": {
+        "LOW": 0.0028,
+        "MEDIUM": 0.0204,
+        "HIGH": 0.0,
+        "CRITICAL": 0.1307
+      }
+    },
+    {
+      "domain_feature": "is_local",
+      "total_mean_abs_shap": 0.1386,
+      "by_class": {
+        "LOW": 0.0004,
+        "MEDIUM": 0.0014,
+        "HIGH": 0.0054,
+        "CRITICAL": 0.1314
+      }
+    },
+    {
+      "domain_feature": "char_len_log",
+      "total_mean_abs_shap": 0.1336,
+      "by_class": {
+        "LOW": 0.0639,
+        "MEDIUM": 0.0233,
+        "HIGH": 0.0218,
+        "CRITICAL": 0.0246
+      }
+    },
+    {
+      "domain_feature": "has_rce_code_exec",
+      "total_mean_abs_shap": 0.1206,
+      "by_class": {
+        "LOW": 0.031,
+        "MEDIUM": 0.0374,
+        "HIGH": 0.0046,
+        "CRITICAL": 0.0477
+      }
+    },
+    {
+      "domain_feature": "word_count_log",
+      "total_mean_abs_shap": 0.1156,
+      "by_class": {
+        "LOW": 0.0356,
+        "MEDIUM": 0.0177,
+        "HIGH": 0.0218,
+        "CRITICAL": 0.0405
+      }
+    },
+    {
+      "domain_feature": "has_sqli",
+      "total_mean_abs_shap": 0.1041,
+      "by_class": {
+        "LOW": 0.0243,
+        "MEDIUM": 0.0798,
+        "HIGH": 0.0,
+        "CRITICAL": 0.0
+      }
+    },
+    {
+      "domain_feature": "has_buffer_memory",
+      "total_mean_abs_shap": 0.1003,
+      "by_class": {
+        "LOW": 0.0033,
+        "MEDIUM": 0.0475,
+        "HIGH": 0.0494,
+        "CRITICAL": 0.0
+      }
+    },
+    {
+      "domain_feature": "has_info_disclosure",
+      "total_mean_abs_shap": 0.0539,
+      "by_class": {
+        "LOW": 0.0033,
+        "MEDIUM": 0.0058,
+        "HIGH": 0.0,
+        "CRITICAL": 0.0448
+      }
+    },
+    {
+      "domain_feature": "is_remote",
+      "total_mean_abs_shap": 0.0497,
+      "by_class": {
+        "LOW": 0.0029,
+        "MEDIUM": 0.0323,
+        "HIGH": 0.0007,
+        "CRITICAL": 0.0138
+      }
+    },
+    {
+      "domain_feature": "requires_auth_or_priv",
+      "total_mean_abs_shap": 0.0341,
+      "by_class": {
+        "LOW": 0.014,
+        "MEDIUM": 0.0019,
+        "HIGH": 0.0015,
+        "CRITICAL": 0.0166
+      }
+    },
+    {
+      "domain_feature": "is_unauthenticated",
+      "total_mean_abs_shap": 0.0187,
+      "by_class": {
+        "LOW": 0.0143,
+        "MEDIUM": 0.0,
+        "HIGH": 0.0,
+        "CRITICAL": 0.0043
+      }
+    },
+    {
+      "domain_feature": "has_csrf_ssrf",
+      "total_mean_abs_shap": 0.0064,
+      "by_class": {
+        "LOW": 0.0064,
+        "MEDIUM": 0.0,
+        "HIGH": 0.0,
+        "CRITICAL": 0.0
+      }
+    }
+  ],
+  "neural_attention_saliency": {
+    "LOW": {
+      "cve_id": "CVE-2025-3688",
+      "bilstm_top_attended_tokens": [
+        {
+          "token": "scripting",
+          "norm_attn": 1.0
+        },
+        {
+          "token": "site",
+          "norm_attn": 0.736
+        },
+        {
+          "token": "possible",
+          "norm_attn": 0.731
+        },
+        {
+          "token": "cross",
+          "norm_attn": 0.622
+        },
+        {
+          "token": "lead",
+          "norm_attn": 0.58
+        },
+        {
+          "token": "manipulation",
+          "norm_attn": 0.521
+        }
+      ],
+      "bert_top_attended_tokens": [
+        {
+          "token": "component",
+          "norm_attn": 1.0
+        },
+        {
+          "token": "problematic",
+          "norm_attn": 0.194
+        },
+        {
+          "token": "classified",
+          "norm_attn": 0.152
+        },
+        {
+          "token": "vulnerability",
+          "norm_attn": 0.14
+        },
+        {
+          "token": "background",
+          "norm_attn": 0.119
+        },
+        {
+          "token": "found",
+          "norm_attn": 0.094
+        }
+      ]
+    },
+    "MEDIUM": {
+      "cve_id": "CVE-2025-30893",
+      "bilstm_top_attended_tokens": [
+        {
+          "token": "input",
+          "norm_attn": 1.0
+        },
+        {
+          "token": "web",
+          "norm_attn": 0.973
+        },
+        {
+          "token": "generation",
+          "norm_attn": 0.941
+        },
+        {
+          "token": "cross_site",
+          "norm_attn": 0.867
+        },
+        {
+          "token": "page",
+          "norm_attn": 0.849
+        },
+        {
+          "token": "scripting",
+          "norm_attn": 0.809
+        }
+      ],
+      "bert_top_attended_tokens": [
+        {
+          "token": "site",
+          "norm_attn": 1.0
+        },
+        {
+          "token": "xss",
+          "norm_attn": 0.505
+        },
+        {
+          "token": "scripting",
+          "norm_attn": 0.444
+        },
+        {
+          "token": "dom",
+          "norm_attn": 0.366
+        },
+        {
+          "token": "page",
+          "norm_attn": 0.36
+        },
+        {
+          "token": "input",
+          "norm_attn": 0.352
+        }
+      ]
+    },
+    "HIGH": {
+      "cve_id": "CVE-2025-26588",
+      "bilstm_top_attended_tokens": [
+        {
+          "token": "allows",
+          "norm_attn": 1.0
+        },
+        {
+          "token": "crop",
+          "norm_attn": 0.951
+        },
+        {
+          "token": "notfound",
+          "norm_attn": 0.931
+        },
+        {
+          "token": "reflected",
+          "norm_attn": 0.929
+        },
+        {
+          "token": "ttt",
+          "norm_attn": 0.895
+        },
+        {
+          "token": "vulnerability",
+          "norm_attn": 0.872
+        }
+      ],
+      "bert_top_attended_tokens": [
+        {
+          "token": "reflected",
+          "norm_attn": 1.0
+        },
+        {
+          "token": "xss",
+          "norm_attn": 0.345
+        },
+        {
+          "token": "site",
+          "norm_attn": 0.044
+        },
+        {
+          "token": "n",
+          "norm_attn": 0.037
+        },
+        {
+          "token": "page",
+          "norm_attn": 0.024
+        },
+        {
+          "token": "input",
+          "norm_attn": 0.017
+        }
+      ]
+    },
+    "CRITICAL": {
+      "cve_id": "CVE-2025-4465",
+      "bilstm_top_attended_tokens": [
+        {
+          "token": "found",
+          "norm_attn": 1.0
+        },
+        {
+          "token": "itsourcecode",
+          "norm_attn": 0.976
+        },
+        {
+          "token": "gym",
+          "norm_attn": 0.852
+        },
+        {
+          "token": "classified",
+          "norm_attn": 0.798
+        },
+        {
+          "token": "critical",
+          "norm_attn": 0.795
+        },
+        {
+          "token": "vulnerability",
+          "norm_attn": 0.749
+        }
+      ],
+      "bert_top_attended_tokens": [
+        {
+          "token": "critical",
+          "norm_attn": 1.0
+        },
+        {
+          "token": "injection",
+          "norm_attn": 0.727
+        },
+        {
+          "token": "sql",
+          "norm_attn": 0.216
+        },
+        {
+          "token": "classified",
+          "norm_attn": 0.088
+        },
+        {
+          "token": "ajax",
+          "norm_attn": 0.081
+        },
+        {
+          "token": "unknown",
+          "norm_attn": 0.054
+        }
+      ]
+    }
+  },
+  "discriminative_terms_by_class": {
+    "LOW": [
+      {
+        "term": "problematic",
+        "coef": 3.5012
+      },
+      {
+        "term": "classified problematic",
+        "coef": 2.8454
+      },
+      {
+        "term": "log",
+        "coef": 2.3716
+      },
+      {
+        "term": "version vernum",
+        "coef": 2.3391
+      },
+      {
+        "term": "ntfs",
+        "coef": 2.2421
+      },
+      {
+        "term": "window ntfs",
+        "coef": 2.2421
+      },
+      {
+        "term": "necessary",
+        "coef": 2.2107
+      },
+      {
+        "term": "vernum rust",
+        "coef": 2.2039
+      },
+      {
+        "term": "use",
+        "coef": 2.1076
+      },
+      {
+        "term": "mattermost",
+        "coef": 2.0808
+      },
+      {
+        "term": "crate",
+        "coef": 2.0706
+      },
+      {
+        "term": "rust",
+        "coef": 1.9846
+      }
+    ],
+    "MEDIUM": [
+      {
+        "term": "scripting",
+        "coef": 1.5984
+      },
+      {
+        "term": "cross_site scripting",
+        "coef": 1.5509
+      },
+      {
+        "term": "forgery issue",
+        "coef": 1.5178
+      },
+      {
+        "term": "forgery issue affect",
+        "coef": 1.5178
+      },
+      {
+        "term": "request forgery issue",
+        "coef": 1.5178
+      },
+      {
+        "term": "scripting xss",
+        "coef": 1.5064
+      },
+      {
+        "term": "spoofing",
+        "coef": 1.4979
+      },
+      {
+        "term": "view",
+        "coef": 1.4629
+      },
+      {
+        "term": "search",
+        "coef": 1.3935
+      },
+      {
+        "term": "uri",
+        "coef": 1.3762
+      },
+      {
+        "term": "site request",
+        "coef": 1.3686
+      },
+      {
+        "term": "send",
+        "coef": 1.3657
+      }
+    ],
+    "HIGH": [
+      {
+        "term": "reflected xss issue",
+        "coef": 3.9857
+      },
+      {
+        "term": "allows reflected xss",
+        "coef": 3.8739
+      },
+      {
+        "term": "allows reflected",
+        "coef": 3.8449
+      },
+      {
+        "term": "reflected xss",
+        "coef": 3.5691
+      },
+      {
+        "term": "privilege",
+        "coef": 3.0669
+      },
+      {
+        "term": "reflected",
+        "coef": 2.9392
+      },
+      {
+        "term": "xss issue",
+        "coef": 2.5743
+      },
+      {
+        "term": "xss issue affect",
+        "coef": 2.5374
+      },
+      {
+        "term": "xss",
+        "coef": 1.7825
+      },
+      {
+        "term": "execute code",
+        "coef": 1.728
+      },
+      {
+        "term": "dll",
+        "coef": 1.6616
+      },
+      {
+        "term": "uaf",
+        "coef": 1.5821
+      }
+    ],
+    "CRITICAL": [
+      {
+        "term": "authentication",
+        "coef": 2.62
+      },
+      {
+        "term": "takeover",
+        "coef": 2.1972
+      },
+      {
+        "term": "found phpgurukul",
+        "coef": 1.835
+      },
+      {
+        "term": "allowing",
+        "coef": 1.8186
+      },
+      {
+        "term": "untrusted",
+        "coef": 1.7984
+      },
+      {
+        "term": "default",
+        "coef": 1.7633
+      },
+      {
+        "term": "system vernum",
+        "coef": 1.7435
+      },
+      {
+        "term": "password",
+        "coef": 1.6741
+      },
+      {
+        "term": "command",
+        "coef": 1.6292
+      },
+      {
+        "term": "critical",
+        "coef": 1.5898
+      },
+      {
+        "term": "[Domain] has_sqli",
+        "coef": 1.5895
+      },
+      {
+        "term": "starter",
+        "coef": 1.5796
+      }
+    ]
+  }
+}
