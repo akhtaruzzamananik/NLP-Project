@@ -1,0 +1,52 @@
+{
+  "train_counts_before": {
+    "LOW": 302,
+    "MEDIUM": 3715,
+    "HIGH": 3014,
+    "CRITICAL": 1173
+  },
+  "train_counts_after_smote": {
+    "LOW": 3715,
+    "MEDIUM": 3715,
+    "HIGH": 3715,
+    "CRITICAL": 3715
+  },
+  "strategies": {
+    "no_handling": {
+      "accuracy": 0.7196,
+      "macro_f1": 0.5852,
+      "weighted_f1": 0.7083,
+      "roc_auc_macro": 0.8797,
+      "low_recall": 0.1538,
+      "low_f1": 0.2532,
+      "critical_f1": 0.6009
+    },
+    "class_weight_balanced": {
+      "accuracy": 0.6809,
+      "macro_f1": 0.6014,
+      "weighted_f1": 0.6888,
+      "roc_auc_macro": 0.8781,
+      "low_recall": 0.5231,
+      "low_f1": 0.3716,
+      "critical_f1": 0.6033
+    },
+    "random_oversampling": {
+      "accuracy": 0.6889,
+      "macro_f1": 0.6086,
+      "weighted_f1": 0.694,
+      "roc_auc_macro": 0.879,
+      "low_recall": 0.4923,
+      "low_f1": 0.3855,
+      "critical_f1": 0.6088
+    },
+    "smote": {
+      "accuracy": 0.6945,
+      "macro_f1": 0.614,
+      "weighted_f1": 0.6998,
+      "roc_auc_macro": 0.8792,
+      "low_recall": 0.5077,
+      "low_f1": 0.3905,
+      "critical_f1": 0.6135
+    }
+  }
+}

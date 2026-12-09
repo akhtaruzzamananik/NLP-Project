@@ -23,6 +23,8 @@ models/*.safetensors
 models/*.pt
 models/*.pth
 models/word2vec*.npy
+models/w2v_embeddings.npy
+data/splits/*.npy
 data/raw/
 *.zip
 *.tar.gz

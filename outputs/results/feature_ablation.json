@@ -1,0 +1,270 @@
+{
+  "initial_rows": 12137,
+  "duplicates_removed": 417,
+  "final_unique_rows": 11720,
+  "split_sizes": {
+    "train": 8204,
+    "val": 1758,
+    "test": 1758
+  },
+  "split_class_counts": {
+    "train": {
+      "LOW": 302,
+      "MEDIUM": 3715,
+      "HIGH": 3014,
+      "CRITICAL": 1173
+    },
+    "val": {
+      "LOW": 65,
+      "MEDIUM": 796,
+      "HIGH": 646,
+      "CRITICAL": 251
+    },
+    "test": {
+      "LOW": 65,
+      "MEDIUM": 796,
+      "HIGH": 646,
+      "CRITICAL": 251
+    }
+  },
+  "domain_feature_names": [
+    "is_remote",
+    "is_local",
+    "is_unauthenticated",
+    "requires_auth_or_priv",
+    "requires_user_interaction",
+    "has_rce_code_exec",
+    "has_sqli",
+    "has_xss",
+    "has_csrf_ssrf",
+    "has_buffer_memory",
+    "has_dos_crash",
+    "has_priv_escalation",
+    "has_info_disclosure",
+    "has_auth_bypass",
+    "has_path_file_upload",
+    "char_len_log",
+    "word_count_log",
+    "avg_word_len",
+    "acronym_count",
+    "has_version_or_func_ref"
+  ],
+  "domain_feature_prevalence_pct": {
+    "is_remote": {
+      "LOW": 43.04999923706055,
+      "MEDIUM": 20.59000015258789,
+      "HIGH": 26.610000610351562,
+      "CRITICAL": 53.619998931884766
+    },
+    "is_local": {
+      "LOW": 17.219999313354492,
+      "MEDIUM": 8.239999771118164,
+      "HIGH": 10.949999809265137,
+      "CRITICAL": 1.7100000381469727
+    },
+    "is_unauthenticated": {
+      "LOW": 1.659999966621399,
+      "MEDIUM": 5.980000019073486,
+      "HIGH": 4.710000038146973,
+      "CRITICAL": 10.739999771118164
+    },
+    "requires_auth_or_priv": {
+      "LOW": 14.899999618530273,
+      "MEDIUM": 15.670000076293945,
+      "HIGH": 9.989999771118164,
+      "CRITICAL": 4.769999980926514
+    },
+    "requires_user_interaction": {
+      "LOW": 3.9700000286102295,
+      "MEDIUM": 4.679999828338623,
+      "HIGH": 3.680000066757202,
+      "CRITICAL": 1.6200000047683716
+    },
+    "has_rce_code_exec": {
+      "LOW": 3.9700000286102295,
+      "MEDIUM": 5.650000095367432,
+      "HIGH": 12.710000038146973,
+      "CRITICAL": 19.520000457763672
+    },
+    "has_sqli": {
+      "LOW": 1.3200000524520874,
+      "MEDIUM": 3.2300000190734863,
+      "HIGH": 11.579999923706055,
+      "CRITICAL": 38.189998626708984
+    },
+    "has_xss": {
+      "LOW": 27.809999465942383,
+      "MEDIUM": 30.010000228881836,
+      "HIGH": 28.530000686645508,
+      "CRITICAL": 0.6800000071525574
+    },
+    "has_csrf_ssrf": {
+      "LOW": 1.659999966621399,
+      "MEDIUM": 8.15999984741211,
+      "HIGH": 11.40999984741211,
+      "CRITICAL": 1.8799999952316284
+    },
+    "has_buffer_memory": {
+      "LOW": 11.260000228881836,
+      "MEDIUM": 5.139999866485596,
+      "HIGH": 13.800000190734863,
+      "CRITICAL": 11.760000228881836
+    },
+    "has_dos_crash": {
+      "LOW": 6.289999961853027,
+      "MEDIUM": 7.909999847412109,
+      "HIGH": 6.039999961853027,
+      "CRITICAL": 0.6800000071525574
+    },
+    "has_priv_escalation": {
+      "LOW": 0.9900000095367432,
+      "MEDIUM": 1.3200000524520874,
+      "HIGH": 4.050000190734863,
+      "CRITICAL": 1.8799999952316284
+    },
+    "has_info_disclosure": {
+      "LOW": 11.260000228881836,
+      "MEDIUM": 7.860000133514404,
+      "HIGH": 4.510000228881836,
+      "CRITICAL": 1.7899999618530273
+    },
+    "has_auth_bypass": {
+      "LOW": 1.659999966621399,
+      "MEDIUM": 9.149999618530273,
+      "HIGH": 3.0899999141693115,
+      "CRITICAL": 3.8399999141693115
+    },
+    "has_path_file_upload": {
+      "LOW": 1.659999966621399,
+      "MEDIUM": 3.5,
+      "HIGH": 7.0,
+      "CRITICAL": 7.159999847412109
+    }
+  },
+  "word2vec_vocab_size": 5786,
+  "word2vec_semantic_neighbors": {
+    "sql": [
+      "viewid (0.69)",
+      "injection (0.66)",
+      "facturante (0.61)",
+      "pagetitle (0.59)",
+      "ticket_id (0.59)"
+    ],
+    "buffer": [
+      "overflow (0.75)",
+      "curtime (0.69)",
+      "stack (0.61)",
+      "advsetmacmtuwan (0.57)",
+      "sharespeed (0.57)"
+    ],
+    "cross_site": [
+      "scripting (0.66)",
+      "data443 (0.60)",
+      "bob (0.59)",
+      "ashish (0.59)",
+      "tobias (0.58)"
+    ],
+    "remote": [
+      "rras (0.54)",
+      "outlook (0.52)",
+      "themewinter (0.51)",
+      "ht (0.50)",
+      "attacker (0.50)"
+    ],
+    "privilege": [
+      "escalation (0.69)",
+      "xelion (0.57)",
+      "escalate (0.57)",
+      "elevate (0.56)",
+      "elevation (0.52)"
+    ],
+    "overflow": [
+      "buffer (0.75)",
+      "sharespeed (0.63)",
+      "integer (0.61)",
+      "curtime (0.61)",
+      "wavlink (0.59)"
+    ]
+  },
+  "bert_embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "bert_embedding_dim": 384,
+  "feature_ablation": [
+    {
+      "feature_set": "1. Domain Features Only (20)",
+      "n_features": 20,
+      "accuracy": 0.4306,
+      "macro_f1": 0.3949,
+      "weighted_f1": 0.4501,
+      "roc_auc_macro": 0.7459,
+      "low_recall": 0.5846,
+      "low_f1": 0.1814,
+      "critical_f1": 0.494
+    },
+    {
+      "feature_set": "2. Word2Vec Embeddings Only (100-d)",
+      "n_features": 100,
+      "accuracy": 0.475,
+      "macro_f1": 0.4321,
+      "weighted_f1": 0.4961,
+      "roc_auc_macro": 0.7462,
+      "low_recall": 0.6308,
+      "low_f1": 0.2169,
+      "critical_f1": 0.4922
+    },
+    {
+      "feature_set": "3. Bag-of-Words Unigrams (20k)",
+      "n_features": 4500,
+      "accuracy": 0.6678,
+      "macro_f1": 0.6014,
+      "weighted_f1": 0.6711,
+      "roc_auc_macro": 0.8416,
+      "low_recall": 0.4769,
+      "low_f1": 0.4276,
+      "critical_f1": 0.5934
+    },
+    {
+      "feature_set": "4. Frozen BERT/MiniLM Emb. (384-d)",
+      "n_features": 384,
+      "accuracy": 0.5421,
+      "macro_f1": 0.4677,
+      "weighted_f1": 0.561,
+      "roc_auc_macro": 0.7674,
+      "low_recall": 0.4154,
+      "low_f1": 0.2053,
+      "critical_f1": 0.4946
+    },
+    {
+      "feature_set": "5. TF-IDF (1-2 Grams, 25k)",
+      "n_features": 13792,
+      "accuracy": 0.6809,
+      "macro_f1": 0.6014,
+      "weighted_f1": 0.6888,
+      "roc_auc_macro": 0.8781,
+      "low_recall": 0.5231,
+      "low_f1": 0.3716,
+      "critical_f1": 0.6033
+    },
+    {
+      "feature_set": "6. TF-IDF + 20 Domain Features",
+      "n_features": 13812,
+      "accuracy": 0.6854,
+      "macro_f1": 0.6011,
+      "weighted_f1": 0.6945,
+      "roc_auc_macro": 0.8784,
+      "low_recall": 0.5077,
+      "low_f1": 0.3529,
+      "critical_f1": 0.6063
+    },
+    {
+      "feature_set": "7. TF-IDF + Domain + BERT Fusion",
+      "n_features": 14196,
+      "accuracy": 0.6752,
+      "macro_f1": 0.5831,
+      "weighted_f1": 0.6844,
+      "roc_auc_macro": 0.8547,
+      "low_recall": 0.4615,
+      "low_f1": 0.3209,
+      "critical_f1": 0.5793
+    }
+  ]
+}

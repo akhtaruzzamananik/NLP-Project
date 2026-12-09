@@ -33,7 +33,7 @@ os.environ.setdefault("NLTK_DATA", str(HF_CACHE_DIR / "nltk_data"))
 # ---------------------------------------------------------------------------
 SEED = 42
 N_JOBS = 4
-CPU_TORCH_THREADS = 6
+CPU_TORCH_THREADS = 4
 
 # ---------------------------------------------------------------------------
 # Dataset & Target Configuration
@@ -67,7 +67,7 @@ TEST_RATIO = 0.15
 
 # Transformer & Deep Learning CPU-safe defaults
 MAX_SEQ_LEN = 128
-TRANSFORMER_MODEL_NAME = "prajjwal1/bert-small"
+TRANSFORMER_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 # Team & Project Metadata
 PROJECT_TITLE = "VulnGuard NLP: Automated Multi-Class CVE Vulnerability Severity Classification with Explainable AI"

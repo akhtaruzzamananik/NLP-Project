@@ -1,0 +1,52 @@
+{
+  "sample_comparisons": [
+    {
+      "cve_id": "CVE-2025-22634",
+      "raw_snippet": "Cross-Site Request Forgery (CSRF) vulnerability in MD Abu Jubayer Hossain Easy Booked \u2013 Appointment Booking and Scheduling Management System",
+      "lemma_snippet": "cross_site request forgery csrf vulnerability md abu jubayer hossain easy booked appointment booking scheduling management system wordpress ",
+      "stem_snippet": "cross_sit request forgeri csrf vulner md abu jubay hossain easi book appoint book schedul manag system wordpress allow cross site request fo"
+    },
+    {
+      "cve_id": "CVE-2025-24132",
+      "raw_snippet": "The issue was addressed with improved memory handling. This issue is fixed in AirPlay audio SDK 2.7.1, AirPlay video SDK 3.6.0.126, CarPlay ",
+      "lemma_snippet": "issue addressed improved memory handling issue fixed airplay audio sdk vernum airplay video sdk vernum carplay communication plug r18 attack",
+      "stem_snippet": "issu address improv memori handl issu fix airplay audio sdk vernum airplay video sdk vernum carplay communic plug r18 attack local network m"
+    },
+    {
+      "cve_id": "CVE-2025-24532",
+      "raw_snippet": "A vulnerability has been identified in SCALANCE WAB762-1 (6GK5762-1AJ00-6AA0) (All versions < V3.0.0), SCALANCE WAM763-1 (6GK5763-1AL00-7DA0",
+      "lemma_snippet": "vulnerability identified scalance wab762 6gk5762 1aj00 6aa0 all version vernum scalance wam763 6gk5763 1al00 7da0 all version vernum scalanc",
+      "stem_snippet": "vulner identifi scalanc wab762 6gk5762 1aj00 6aa0 all version vernum scalanc wam763 6gk5763 1al00 7da0 all version vernum scalanc wam763 6gk"
+    }
+  ],
+  "Raw Cleaned (No Reduction)": {
+    "train_unique_tokens": 19505,
+    "accuracy": 0.6894,
+    "macro_f1": 0.6104,
+    "weighted_f1": 0.6977,
+    "roc_auc_macro": 0.8794,
+    "low_recall": 0.5538,
+    "low_f1": 0.375,
+    "critical_f1": 0.6201
+  },
+  "Snowball Stemming": {
+    "train_unique_tokens": 15655,
+    "accuracy": 0.6809,
+    "macro_f1": 0.5972,
+    "weighted_f1": 0.6889,
+    "roc_auc_macro": 0.8761,
+    "low_recall": 0.4923,
+    "low_f1": 0.3478,
+    "critical_f1": 0.6105
+  },
+  "WordNet Lemmatization": {
+    "train_unique_tokens": 17480,
+    "accuracy": 0.6809,
+    "macro_f1": 0.6014,
+    "weighted_f1": 0.6888,
+    "roc_auc_macro": 0.8781,
+    "low_recall": 0.5231,
+    "low_f1": 0.3716,
+    "critical_f1": 0.6033
+  }
+}
