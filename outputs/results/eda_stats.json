@@ -1,0 +1,570 @@
+{
+  "total_samples": 12137,
+  "exact_duplicate_descriptions": 415,
+  "normalized_duplicate_descriptions": 417,
+  "missing_values": {
+    "cve_id": 0,
+    "description": 0,
+    "cvss_v3": 0,
+    "severity": 0,
+    "cwe_id": 0
+  },
+  "overall_text_length": {
+    "word_mean": 46.21,
+    "word_median": 34.0,
+    "word_std": 36.01,
+    "word_min": 3,
+    "word_p95": 100.0,
+    "word_p99": 190.6,
+    "word_max": 535,
+    "char_mean": 322.74,
+    "char_median": 242.0,
+    "sent_mean": 5.65,
+    "pct_within_max_seq_len_128": 97.49
+  },
+  "class_breakdown": {
+    "LOW": {
+      "count": 446,
+      "pct": 3.67,
+      "cvss_mean": 3.18,
+      "word_mean": 60.57,
+      "word_median": 57.5,
+      "word_std": 33.24,
+      "char_mean": 402.94
+    },
+    "MEDIUM": {
+      "count": 5464,
+      "pct": 45.02,
+      "cvss_mean": 5.63,
+      "word_mean": 47.99,
+      "word_median": 34.0,
+      "word_std": 39.73,
+      "char_mean": 338.1
+    },
+    "HIGH": {
+      "count": 4540,
+      "pct": 37.41,
+      "cvss_mean": 7.7,
+      "word_mean": 42.94,
+      "word_median": 31.0,
+      "word_std": 34.61,
+      "char_mean": 302.61
+    },
+    "CRITICAL": {
+      "count": 1687,
+      "pct": 13.9,
+      "cvss_mean": 9.72,
+      "word_mean": 45.44,
+      "word_median": 50.0,
+      "word_std": 24.67,
+      "char_mean": 305.91
+    }
+  },
+  "vocabulary": {
+    "raw_total_tokens": 539771,
+    "raw_vocab_size": 25915,
+    "raw_ttr": 0.048,
+    "stopword_total_tokens": 180414,
+    "stopword_pct": 33.42,
+    "nonstop_total_tokens": 359357,
+    "nonstop_vocab_size": 25789,
+    "nonstop_ttr": 0.0718
+  },
+  "top_15_stopwords": [
+    {
+      "word": "the",
+      "count": 27591
+    },
+    {
+      "word": "to",
+      "count": 19347
+    },
+    {
+      "word": "in",
+      "count": 15508
+    },
+    {
+      "word": "of",
+      "count": 11859
+    },
+    {
+      "word": "this",
+      "count": 11047
+    },
+    {
+      "word": "and",
+      "count": 9007
+    },
+    {
+      "word": "is",
+      "count": 6767
+    },
+    {
+      "word": "an",
+      "count": 5707
+    },
+    {
+      "word": "from",
+      "count": 4935
+    },
+    {
+      "word": "be",
+      "count": 4821
+    },
+    {
+      "word": "through",
+      "count": 4354
+    },
+    {
+      "word": "has",
+      "count": 4299
+    },
+    {
+      "word": "for",
+      "count": 4049
+    },
+    {
+      "word": "been",
+      "count": 4008
+    },
+    {
+      "word": "was",
+      "count": 3373
+    }
+  ],
+  "top_15_unigrams": [
+    {
+      "term": "vulnerability",
+      "count": 10979
+    },
+    {
+      "term": "issue",
+      "count": 6442
+    },
+    {
+      "term": "allows",
+      "count": 5575
+    },
+    {
+      "term": "affects",
+      "count": 5058
+    },
+    {
+      "term": "may",
+      "count": 3422
+    },
+    {
+      "term": "file",
+      "count": 3357
+    },
+    {
+      "term": "cross-site",
+      "count": 3090
+    },
+    {
+      "term": "attacker",
+      "count": 2788
+    },
+    {
+      "term": "improper",
+      "count": 2766
+    },
+    {
+      "term": "access",
+      "count": 2647
+    },
+    {
+      "term": "web",
+      "count": 2610
+    },
+    {
+      "term": "scripting",
+      "count": 2610
+    },
+    {
+      "term": "used",
+      "count": 2560
+    },
+    {
+      "term": "exploit",
+      "count": 2476
+    },
+    {
+      "term": "page",
+      "count": 2454
+    }
+  ],
+  "top_15_bigrams": [
+    {
+      "term": "issue affects",
+      "count": 4143
+    },
+    {
+      "term": "cross-site scripting",
+      "count": 2294
+    },
+    {
+      "term": "xss issue",
+      "count": 2040
+    },
+    {
+      "term": "improper neutralization",
+      "count": 1997
+    },
+    {
+      "term": "may used",
+      "count": 1826
+    },
+    {
+      "term": "public may",
+      "count": 1823
+    },
+    {
+      "term": "exploit disclosed",
+      "count": 1823
+    },
+    {
+      "term": "disclosed public",
+      "count": 1823
+    },
+    {
+      "term": "scripting vulnerability",
+      "count": 1753
+    },
+    {
+      "term": "web page",
+      "count": 1730
+    },
+    {
+      "term": "input web",
+      "count": 1706
+    },
+    {
+      "term": "page generation",
+      "count": 1705
+    },
+    {
+      "term": "neutralization input",
+      "count": 1705
+    },
+    {
+      "term": "generation cross-site",
+      "count": 1690
+    },
+    {
+      "term": "remotely exploit",
+      "count": 1576
+    }
+  ],
+  "top_15_trigrams": [
+    {
+      "term": "xss issue affects",
+      "count": 2028
+    },
+    {
+      "term": "disclosed public may",
+      "count": 1823
+    },
+    {
+      "term": "exploit disclosed public",
+      "count": 1823
+    },
+    {
+      "term": "public may used",
+      "count": 1823
+    },
+    {
+      "term": "cross-site scripting vulnerability",
+      "count": 1740
+    },
+    {
+      "term": "input web page",
+      "count": 1705
+    },
+    {
+      "term": "improper neutralization input",
+      "count": 1705
+    },
+    {
+      "term": "web page generation",
+      "count": 1705
+    },
+    {
+      "term": "neutralization input web",
+      "count": 1705
+    },
+    {
+      "term": "page generation cross-site",
+      "count": 1690
+    },
+    {
+      "term": "generation cross-site scripting",
+      "count": 1690
+    },
+    {
+      "term": "remotely exploit disclosed",
+      "count": 1576
+    },
+    {
+      "term": "allows stored xss",
+      "count": 1057
+    },
+    {
+      "term": "stored xss issue",
+      "count": 1057
+    },
+    {
+      "term": "cross-site request forgery",
+      "count": 794
+    }
+  ],
+  "cooccurrence": {
+    "top_security_terms": [
+      "cross-site",
+      "scripting",
+      "xss",
+      "exploit",
+      "input",
+      "access",
+      "neutralization",
+      "manipulation",
+      "public",
+      "disclosed",
+      "injection",
+      "remotely",
+      "generation",
+      "code",
+      "stored",
+      "critical"
+    ],
+    "top_15_cooccurring_pairs": [
+      {
+        "pair": "cross-site + scripting",
+        "count": 2319
+      },
+      {
+        "pair": "input + scripting",
+        "count": 1897
+      },
+      {
+        "pair": "disclosed + exploit",
+        "count": 1823
+      },
+      {
+        "pair": "exploit + public",
+        "count": 1823
+      },
+      {
+        "pair": "disclosed + public",
+        "count": 1823
+      },
+      {
+        "pair": "cross-site + input",
+        "count": 1802
+      },
+      {
+        "pair": "input + neutralization",
+        "count": 1706
+      },
+      {
+        "pair": "generation + neutralization",
+        "count": 1705
+      },
+      {
+        "pair": "generation + input",
+        "count": 1705
+      },
+      {
+        "pair": "cross-site + generation",
+        "count": 1705
+      },
+      {
+        "pair": "cross-site + neutralization",
+        "count": 1703
+      },
+      {
+        "pair": "neutralization + scripting",
+        "count": 1702
+      },
+      {
+        "pair": "generation + scripting",
+        "count": 1702
+      },
+      {
+        "pair": "exploit + remotely",
+        "count": 1576
+      },
+      {
+        "pair": "disclosed + remotely",
+        "count": 1576
+      }
+    ]
+  },
+  "top_15_cwes": [
+    {
+      "cwe_id": "CWE-79",
+      "label": "CWE-79 (XSS)",
+      "total": 2657,
+      "counts": {
+        "LOW": 121,
+        "MEDIUM": 1622,
+        "HIGH": 905,
+        "CRITICAL": 9
+      }
+    },
+    {
+      "cwe_id": "CWE-74",
+      "label": "CWE-74 (Injection)",
+      "total": 834,
+      "counts": {
+        "LOW": 2,
+        "MEDIUM": 128,
+        "HIGH": 234,
+        "CRITICAL": 470
+      }
+    },
+    {
+      "cwe_id": "CWE-352",
+      "label": "CWE-352 (CSRF)",
+      "total": 830,
+      "counts": {
+        "LOW": 2,
+        "MEDIUM": 362,
+        "HIGH": 448,
+        "CRITICAL": 18
+      }
+    },
+    {
+      "cwe_id": "CWE-862",
+      "label": "CWE-862 (Missing Authz)",
+      "total": 637,
+      "counts": {
+        "LOW": 4,
+        "MEDIUM": 484,
+        "HIGH": 114,
+        "CRITICAL": 35
+      }
+    },
+    {
+      "cwe_id": "CWE-89",
+      "label": "CWE-89 (SQL Injection)",
+      "total": 562,
+      "counts": {
+        "LOW": 6,
+        "MEDIUM": 74,
+        "HIGH": 303,
+        "CRITICAL": 179
+      }
+    },
+    {
+      "cwe_id": "CWE-119",
+      "label": "CWE-119 (Mem Buffer)",
+      "total": 356,
+      "counts": {
+        "LOW": 21,
+        "MEDIUM": 80,
+        "HIGH": 156,
+        "CRITICAL": 99
+      }
+    },
+    {
+      "cwe_id": "CWE-284",
+      "label": "CWE-284 (Access Control)",
+      "total": 313,
+      "counts": {
+        "LOW": 8,
+        "MEDIUM": 149,
+        "HIGH": 102,
+        "CRITICAL": 54
+      }
+    },
+    {
+      "cwe_id": "CWE-22",
+      "label": "CWE-22 (Path Traversal)",
+      "total": 240,
+      "counts": {
+        "LOW": 9,
+        "MEDIUM": 111,
+        "HIGH": 90,
+        "CRITICAL": 30
+      }
+    },
+    {
+      "cwe_id": "CWE-200",
+      "label": "CWE-200 (Info Exposure)",
+      "total": 222,
+      "counts": {
+        "LOW": 10,
+        "MEDIUM": 152,
+        "HIGH": 44,
+        "CRITICAL": 16
+      }
+    },
+    {
+      "cwe_id": "CWE-416",
+      "label": "CWE-416 (Use After Free)",
+      "total": 213,
+      "counts": {
+        "LOW": 3,
+        "MEDIUM": 18,
+        "HIGH": 184,
+        "CRITICAL": 8
+      }
+    },
+    {
+      "cwe_id": "CWE-125",
+      "label": "CWE-125 (OOB Read)",
+      "total": 206,
+      "counts": {
+        "LOW": 17,
+        "MEDIUM": 100,
+        "HIGH": 78,
+        "CRITICAL": 11
+      }
+    },
+    {
+      "cwe_id": "CWE-787",
+      "label": "CWE-787 (OOB Write)",
+      "total": 202,
+      "counts": {
+        "LOW": 3,
+        "MEDIUM": 48,
+        "HIGH": 119,
+        "CRITICAL": 32
+      }
+    },
+    {
+      "cwe_id": "CWE-98",
+      "label": "CWE-98 (PHP File Inclusion)",
+      "total": 159,
+      "counts": {
+        "LOW": 0,
+        "MEDIUM": 4,
+        "HIGH": 146,
+        "CRITICAL": 9
+      }
+    },
+    {
+      "cwe_id": "CWE-20",
+      "label": "CWE-20 (Improper Input)",
+      "total": 155,
+      "counts": {
+        "LOW": 3,
+        "MEDIUM": 73,
+        "HIGH": 65,
+        "CRITICAL": 14
+      }
+    },
+    {
+      "cwe_id": "CWE-476",
+      "label": "CWE-476 (NULL Deref)",
+      "total": 154,
+      "counts": {
+        "LOW": 1,
+        "MEDIUM": 131,
+        "HIGH": 22,
+        "CRITICAL": 0
+      }
+    }
+  ]
+}
