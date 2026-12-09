@@ -25,7 +25,7 @@ HF_CACHE_DIR = PROJECT_ROOT / "hf_cache"
 # Route Hugging Face & NLTK caches onto D: drive
 os.environ.setdefault("HF_HOME", str(HF_CACHE_DIR))
 os.environ.setdefault("HF_DATASETS_CACHE", str(HF_CACHE_DIR / "datasets"))
-os.environ.setdefault("TRANSFORMERS_CACHE", str(HF_CACHE_DIR / "transformers"))
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 os.environ.setdefault("NLTK_DATA", str(HF_CACHE_DIR / "nltk_data"))
 
 # ---------------------------------------------------------------------------

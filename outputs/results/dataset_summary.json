@@ -1,0 +1,55 @@
+{
+  "source_dataset_id": "stasvinokur/cve-and-cwe-dataset-1999-2025",
+  "source_url": "https://huggingface.co/datasets/stasvinokur/cve-and-cwe-dataset-1999-2025",
+  "raw_total_rows": 280694,
+  "raw_columns": [
+    "ID",
+    "CVE-ID",
+    "CVSS-V4",
+    "CVSS-V3",
+    "CVSS-V2",
+    "SEVERITY",
+    "DESCRIPTION",
+    "CWE-ID"
+  ],
+  "raw_missing_counts": {
+    "ID": 0,
+    "CVE-ID": 0,
+    "CVSS-V4": 273225,
+    "CVSS-V3": 76036,
+    "CVSS-V2": 93666,
+    "SEVERITY": 2104,
+    "DESCRIPTION": 0,
+    "CWE-ID": 0
+  },
+  "raw_cvss_v3_non_null": 204658,
+  "raw_cvss_v2_non_null": 187028,
+  "raw_cvss_v4_non_null": 7469,
+  "rejected_or_reserved_rows": 0,
+  "all_years_valid_cvss3_rows": 204651,
+  "cvss3_severity_match_rate_pct": 98.54,
+  "min_year": 2025,
+  "max_year": 2025,
+  "selected_year_window": "2025",
+  "filtered_rows": 12137,
+  "filtered_class_counts": {
+    "LOW": 446,
+    "MEDIUM": 5464,
+    "HIGH": 4540,
+    "CRITICAL": 1687
+  },
+  "filtered_class_percentages": {
+    "LOW": 3.67,
+    "MEDIUM": 45.02,
+    "HIGH": 37.41,
+    "CRITICAL": 13.9
+  },
+  "imbalance_ratio": 12.25,
+  "exact_duplicate_descriptions": 415,
+  "duplicate_cve_ids": 0,
+  "unique_cwe_count": 379,
+  "year_breakdown_filtered": {
+    "2025": 12137
+  },
+  "file_size_mb": 1.42
+}
