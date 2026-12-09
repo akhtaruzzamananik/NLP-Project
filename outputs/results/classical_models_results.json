@@ -1,0 +1,471 @@
+[
+  {
+    "key": "logistic_regression",
+    "model_name": "Logistic Regression",
+    "family": "Linear Models",
+    "features": "TF-IDF (1-2g) + 20 Domain",
+    "stage": "baseline",
+    "train_time_sec": 3.47,
+    "inference_ms_per_sample": 0.0012,
+    "val": {
+      "accuracy": 0.6758,
+      "macro_precision": 0.5754,
+      "macro_recall": 0.6502,
+      "macro_f1": 0.5918,
+      "weighted_precision": 0.7166,
+      "weighted_recall": 0.6758,
+      "weighted_f1": 0.6873,
+      "roc_auc_macro": 0.8754,
+      "roc_auc_weighted": 0.8613,
+      "per_class_f1": {
+        "LOW": 0.3317,
+        "MEDIUM": 0.7355,
+        "HIGH": 0.696,
+        "CRITICAL": 0.6042
+      },
+      "per_class_precision": {
+        "LOW": 0.2429,
+        "MEDIUM": 0.766,
+        "HIGH": 0.7845,
+        "CRITICAL": 0.5082
+      },
+      "per_class_recall": {
+        "LOW": 0.5231,
+        "MEDIUM": 0.7073,
+        "HIGH": 0.6254,
+        "CRITICAL": 0.745
+      }
+    },
+    "test": {
+      "accuracy": 0.6849,
+      "macro_precision": 0.595,
+      "macro_recall": 0.6894,
+      "macro_f1": 0.6182,
+      "weighted_precision": 0.7195,
+      "weighted_recall": 0.6849,
+      "weighted_f1": 0.6928,
+      "roc_auc_macro": 0.8869,
+      "roc_auc_weighted": 0.8675,
+      "per_class_f1": {
+        "LOW": 0.4216,
+        "MEDIUM": 0.75,
+        "HIGH": 0.6759,
+        "CRITICAL": 0.6254
+      },
+      "per_class_precision": {
+        "LOW": 0.3094,
+        "MEDIUM": 0.7741,
+        "HIGH": 0.7677,
+        "CRITICAL": 0.5289
+      },
+      "per_class_recall": {
+        "LOW": 0.6615,
+        "MEDIUM": 0.7274,
+        "HIGH": 0.6037,
+        "CRITICAL": 0.7649
+      }
+    }
+  },
+  {
+    "key": "linear_svm",
+    "model_name": "Calibrated Linear SVM",
+    "family": "Linear Models",
+    "features": "TF-IDF (1-2g) + 20 Domain",
+    "stage": "baseline",
+    "train_time_sec": 3.53,
+    "inference_ms_per_sample": 0.0037,
+    "val": {
+      "accuracy": 0.7218,
+      "macro_precision": 0.6567,
+      "macro_recall": 0.5759,
+      "macro_f1": 0.6001,
+      "weighted_precision": 0.7148,
+      "weighted_recall": 0.7218,
+      "weighted_f1": 0.7139,
+      "roc_auc_macro": 0.8807,
+      "roc_auc_weighted": 0.8731,
+      "per_class_f1": {
+        "LOW": 0.3011,
+        "MEDIUM": 0.788,
+        "HIGH": 0.7064,
+        "CRITICAL": 0.6048
+      },
+      "per_class_precision": {
+        "LOW": 0.5,
+        "MEDIUM": 0.7398,
+        "HIGH": 0.7267,
+        "CRITICAL": 0.6604
+      },
+      "per_class_recall": {
+        "LOW": 0.2154,
+        "MEDIUM": 0.843,
+        "HIGH": 0.6873,
+        "CRITICAL": 0.5578
+      }
+    },
+    "test": {
+      "accuracy": 0.7258,
+      "macro_precision": 0.7056,
+      "macro_recall": 0.5815,
+      "macro_f1": 0.6128,
+      "weighted_precision": 0.7233,
+      "weighted_recall": 0.7258,
+      "weighted_f1": 0.7168,
+      "roc_auc_macro": 0.8914,
+      "roc_auc_weighted": 0.8754,
+      "per_class_f1": {
+        "LOW": 0.3448,
+        "MEDIUM": 0.7917,
+        "HIGH": 0.7028,
+        "CRITICAL": 0.6117
+      },
+      "per_class_precision": {
+        "LOW": 0.6818,
+        "MEDIUM": 0.7321,
+        "HIGH": 0.7368,
+        "CRITICAL": 0.6714
+      },
+      "per_class_recall": {
+        "LOW": 0.2308,
+        "MEDIUM": 0.8618,
+        "HIGH": 0.6718,
+        "CRITICAL": 0.5618
+      }
+    }
+  },
+  {
+    "key": "multinomial_nb",
+    "model_name": "Multinomial Naive Bayes",
+    "family": "Probabilistic / Bayesian",
+    "features": "Bag-of-Words Unigrams",
+    "stage": "baseline",
+    "train_time_sec": 0.01,
+    "inference_ms_per_sample": 0.0016,
+    "val": {
+      "accuracy": 0.5836,
+      "macro_precision": 0.5071,
+      "macro_recall": 0.5769,
+      "macro_f1": 0.5266,
+      "weighted_precision": 0.6127,
+      "weighted_recall": 0.5836,
+      "weighted_f1": 0.5897,
+      "roc_auc_macro": 0.8021,
+      "roc_auc_weighted": 0.7637,
+      "per_class_f1": {
+        "LOW": 0.3511,
+        "MEDIUM": 0.6078,
+        "HIGH": 0.613,
+        "CRITICAL": 0.5345
+      },
+      "per_class_precision": {
+        "LOW": 0.2683,
+        "MEDIUM": 0.7011,
+        "HIGH": 0.5968,
+        "CRITICAL": 0.4622
+      },
+      "per_class_recall": {
+        "LOW": 0.5077,
+        "MEDIUM": 0.5364,
+        "HIGH": 0.63,
+        "CRITICAL": 0.6335
+      }
+    },
+    "test": {
+      "accuracy": 0.5757,
+      "macro_precision": 0.5085,
+      "macro_recall": 0.5843,
+      "macro_f1": 0.5301,
+      "weighted_precision": 0.6051,
+      "weighted_recall": 0.5757,
+      "weighted_f1": 0.5815,
+      "roc_auc_macro": 0.8005,
+      "roc_auc_weighted": 0.7614,
+      "per_class_f1": {
+        "LOW": 0.4044,
+        "MEDIUM": 0.6054,
+        "HIGH": 0.5959,
+        "CRITICAL": 0.5148
+      },
+      "per_class_precision": {
+        "LOW": 0.3136,
+        "MEDIUM": 0.699,
+        "HIGH": 0.584,
+        "CRITICAL": 0.4373
+      },
+      "per_class_recall": {
+        "LOW": 0.5692,
+        "MEDIUM": 0.5339,
+        "HIGH": 0.6084,
+        "CRITICAL": 0.6255
+      }
+    }
+  },
+  {
+    "key": "complement_nb",
+    "model_name": "Complement Naive Bayes",
+    "family": "Probabilistic / Bayesian",
+    "features": "TF-IDF (1-2g)",
+    "stage": "baseline",
+    "train_time_sec": 0.02,
+    "inference_ms_per_sample": 0.0027,
+    "val": {
+      "accuracy": 0.6212,
+      "macro_precision": 0.5187,
+      "macro_recall": 0.5323,
+      "macro_f1": 0.5206,
+      "weighted_precision": 0.6338,
+      "weighted_recall": 0.6212,
+      "weighted_f1": 0.6244,
+      "roc_auc_macro": 0.8289,
+      "roc_auc_weighted": 0.8128,
+      "per_class_f1": {
+        "LOW": 0.25,
+        "MEDIUM": 0.6789,
+        "HIGH": 0.637,
+        "CRITICAL": 0.5164
+      },
+      "per_class_precision": {
+        "LOW": 0.2727,
+        "MEDIUM": 0.708,
+        "HIGH": 0.6542,
+        "CRITICAL": 0.4398
+      },
+      "per_class_recall": {
+        "LOW": 0.2308,
+        "MEDIUM": 0.652,
+        "HIGH": 0.6207,
+        "CRITICAL": 0.6255
+      }
+    },
+    "test": {
+      "accuracy": 0.6212,
+      "macro_precision": 0.5325,
+      "macro_recall": 0.5551,
+      "macro_f1": 0.5394,
+      "weighted_precision": 0.6346,
+      "weighted_recall": 0.6212,
+      "weighted_f1": 0.6248,
+      "roc_auc_macro": 0.8351,
+      "roc_auc_weighted": 0.8188,
+      "per_class_f1": {
+        "LOW": 0.3333,
+        "MEDIUM": 0.6906,
+        "HIGH": 0.6137,
+        "CRITICAL": 0.5199
+      },
+      "per_class_precision": {
+        "LOW": 0.3284,
+        "MEDIUM": 0.706,
+        "HIGH": 0.651,
+        "CRITICAL": 0.4448
+      },
+      "per_class_recall": {
+        "LOW": 0.3385,
+        "MEDIUM": 0.6759,
+        "HIGH": 0.5805,
+        "CRITICAL": 0.6255
+      }
+    }
+  },
+  {
+    "key": "decision_tree",
+    "model_name": "Decision Tree",
+    "family": "Tree-Based Models",
+    "features": "TF-IDF (1-2g) + 20 Domain",
+    "stage": "baseline",
+    "train_time_sec": 3.46,
+    "inference_ms_per_sample": 0.0013,
+    "val": {
+      "accuracy": 0.6303,
+      "macro_precision": 0.5299,
+      "macro_recall": 0.5813,
+      "macro_f1": 0.5427,
+      "weighted_precision": 0.6541,
+      "weighted_recall": 0.6303,
+      "weighted_f1": 0.6365,
+      "roc_auc_macro": 0.7759,
+      "roc_auc_weighted": 0.7862,
+      "per_class_f1": {
+        "LOW": 0.3141,
+        "MEDIUM": 0.7164,
+        "HIGH": 0.6128,
+        "CRITICAL": 0.5274
+      },
+      "per_class_precision": {
+        "LOW": 0.2381,
+        "MEDIUM": 0.7094,
+        "HIGH": 0.6976,
+        "CRITICAL": 0.4745
+      },
+      "per_class_recall": {
+        "LOW": 0.4615,
+        "MEDIUM": 0.7236,
+        "HIGH": 0.5464,
+        "CRITICAL": 0.5936
+      }
+    },
+    "test": {
+      "accuracy": 0.6388,
+      "macro_precision": 0.5422,
+      "macro_recall": 0.5976,
+      "macro_f1": 0.5542,
+      "weighted_precision": 0.667,
+      "weighted_recall": 0.6388,
+      "weighted_f1": 0.6462,
+      "roc_auc_macro": 0.778,
+      "roc_auc_weighted": 0.7855,
+      "per_class_f1": {
+        "LOW": 0.33,
+        "MEDIUM": 0.7116,
+        "HIGH": 0.641,
+        "CRITICAL": 0.5341
+      },
+      "per_class_precision": {
+        "LOW": 0.2444,
+        "MEDIUM": 0.7012,
+        "HIGH": 0.7379,
+        "CRITICAL": 0.4853
+      },
+      "per_class_recall": {
+        "LOW": 0.5077,
+        "MEDIUM": 0.7224,
+        "HIGH": 0.5666,
+        "CRITICAL": 0.5936
+      }
+    }
+  },
+  {
+    "key": "random_forest",
+    "model_name": "Random Forest",
+    "family": "Ensemble / Boosting",
+    "features": "TF-IDF (1-2g) + 20 Domain",
+    "stage": "baseline",
+    "train_time_sec": 5.01,
+    "inference_ms_per_sample": 0.0696,
+    "val": {
+      "accuracy": 0.6934,
+      "macro_precision": 0.6012,
+      "macro_recall": 0.6334,
+      "macro_f1": 0.6084,
+      "weighted_precision": 0.7138,
+      "weighted_recall": 0.6934,
+      "weighted_f1": 0.6955,
+      "roc_auc_macro": 0.8779,
+      "roc_auc_weighted": 0.8645,
+      "per_class_f1": {
+        "LOW": 0.3947,
+        "MEDIUM": 0.762,
+        "HIGH": 0.6833,
+        "CRITICAL": 0.5938
+      },
+      "per_class_precision": {
+        "LOW": 0.3448,
+        "MEDIUM": 0.7304,
+        "HIGH": 0.8033,
+        "CRITICAL": 0.5262
+      },
+      "per_class_recall": {
+        "LOW": 0.4615,
+        "MEDIUM": 0.7965,
+        "HIGH": 0.5944,
+        "CRITICAL": 0.6813
+      }
+    },
+    "test": {
+      "accuracy": 0.7031,
+      "macro_precision": 0.6259,
+      "macro_recall": 0.6613,
+      "macro_f1": 0.6342,
+      "weighted_precision": 0.721,
+      "weighted_recall": 0.7031,
+      "weighted_f1": 0.7029,
+      "roc_auc_macro": 0.8863,
+      "roc_auc_weighted": 0.8688,
+      "per_class_f1": {
+        "LOW": 0.4667,
+        "MEDIUM": 0.769,
+        "HIGH": 0.675,
+        "CRITICAL": 0.6259
+      },
+      "per_class_precision": {
+        "LOW": 0.4118,
+        "MEDIUM": 0.7308,
+        "HIGH": 0.8034,
+        "CRITICAL": 0.5576
+      },
+      "per_class_recall": {
+        "LOW": 0.5385,
+        "MEDIUM": 0.8116,
+        "HIGH": 0.582,
+        "CRITICAL": 0.7131
+      }
+    }
+  },
+  {
+    "key": "lightgbm",
+    "model_name": "LightGBM",
+    "family": "Ensemble / Boosting",
+    "features": "Top-2.5k TF-IDF + 20 Domain",
+    "stage": "baseline",
+    "train_time_sec": 23.05,
+    "inference_ms_per_sample": 0.0833,
+    "val": {
+      "accuracy": 0.7139,
+      "macro_precision": 0.6282,
+      "macro_recall": 0.6123,
+      "macro_f1": 0.6184,
+      "weighted_precision": 0.7119,
+      "weighted_recall": 0.7139,
+      "weighted_f1": 0.7122,
+      "roc_auc_macro": 0.878,
+      "roc_auc_weighted": 0.8715,
+      "per_class_f1": {
+        "LOW": 0.3793,
+        "MEDIUM": 0.7791,
+        "HIGH": 0.7013,
+        "CRITICAL": 0.6139
+      },
+      "per_class_precision": {
+        "LOW": 0.4314,
+        "MEDIUM": 0.7614,
+        "HIGH": 0.7244,
+        "CRITICAL": 0.5955
+      },
+      "per_class_recall": {
+        "LOW": 0.3385,
+        "MEDIUM": 0.7977,
+        "HIGH": 0.6796,
+        "CRITICAL": 0.6335
+      }
+    },
+    "test": {
+      "accuracy": 0.7253,
+      "macro_precision": 0.6703,
+      "macro_recall": 0.6535,
+      "macro_f1": 0.6608,
+      "weighted_precision": 0.724,
+      "weighted_recall": 0.7253,
+      "weighted_f1": 0.7241,
+      "roc_auc_macro": 0.8902,
+      "roc_auc_weighted": 0.8782,
+      "per_class_f1": {
+        "LOW": 0.5,
+        "MEDIUM": 0.7752,
+        "HIGH": 0.7091,
+        "CRITICAL": 0.6588
+      },
+      "per_class_precision": {
+        "LOW": 0.5455,
+        "MEDIUM": 0.7584,
+        "HIGH": 0.7288,
+        "CRITICAL": 0.6486
+      },
+      "per_class_recall": {
+        "LOW": 0.4615,
+        "MEDIUM": 0.7927,
+        "HIGH": 0.6904,
+        "CRITICAL": 0.6693
+      }
+    }
+  }
+]
