@@ -1,0 +1,12 @@
+key,model_name,family,tuned,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,roc_auc_macro,roc_auc_weighted,f1_LOW,f1_MEDIUM,f1_HIGH,f1_CRITICAL,train_time_sec,inference_ms_per_sample
+tuned_random_forest,Random Forest (Tuned),Ensemble / Boosting,True,0.7321,0.6818,0.6599,0.6691,0.7295,0.9001,0.8854,0.5366,0.7893,0.7095,0.641,5.01,0.098
+soft_voting_ensemble,Hybrid Multi-Family Ensemble,Meta-Ensemble (5 Families),True,0.7321,0.674,0.6661,0.6687,0.7303,0.9029,0.8878,0.5397,0.7957,0.7068,0.6328,0.0,18.0
+tuned_logistic_regression,Logistic Regression (Tuned),Linear Models,True,0.7309,0.6488,0.6839,0.663,0.732,0.8965,0.8831,0.4933,0.7918,0.7126,0.6541,3.47,0.0046
+tuned_lightgbm,LightGBM (Tuned),Ensemble / Boosting,True,0.715,0.6411,0.6522,0.6452,0.7153,0.8959,0.8793,0.4885,0.7793,0.6983,0.6148,23.05,0.0101
+tuned_textcnn,TextCNN (1D-CNN) (Tuned),CNN for Text (Deep Learning),True,0.7196,0.6499,0.6415,0.6446,0.7178,0.8897,0.8753,0.4762,0.7812,0.7028,0.6181,124.14,0.4145
+bilstm_attention,BiLSTM-Attention,RNN / LSTM (Deep Learning),False,0.6945,0.6072,0.6504,0.6235,0.697,0.8787,0.8608,0.4277,0.7489,0.6854,0.6322,594.72,1.3271
+linear_svm,Calibrated Linear SVM,Linear Models,False,0.7258,0.7056,0.5815,0.6128,0.7168,0.8914,0.8754,0.3448,0.7917,0.7028,0.6117,3.53,0.0037
+bert_finetuned,Fine-Tuned BERT (MiniLM-L6),Transformer-Based (BERT),False,0.6695,0.5876,0.6478,0.6083,0.6722,0.868,0.843,0.4615,0.7383,0.6442,0.5893,1839.48,15.2887
+decision_tree,Decision Tree,Tree-Based Models,False,0.6388,0.5422,0.5976,0.5542,0.6462,0.778,0.7855,0.33,0.7116,0.641,0.5341,3.46,0.0013
+complement_nb,Complement Naive Bayes,Probabilistic / Bayesian,False,0.6212,0.5325,0.5551,0.5394,0.6248,0.8351,0.8188,0.3333,0.6906,0.6137,0.5199,0.02,0.0027
+multinomial_nb,Multinomial Naive Bayes,Probabilistic / Bayesian,False,0.5757,0.5085,0.5843,0.5301,0.5815,0.8005,0.7614,0.4044,0.6054,0.5959,0.5148,0.01,0.0016

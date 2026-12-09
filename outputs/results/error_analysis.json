@@ -1,0 +1,132 @@
+{
+  "analyzed_model": "Random Forest (Tuned)",
+  "total_test_samples": 1758,
+  "total_errors": 471,
+  "error_rate_pct": 26.79,
+  "adjacent_tier_errors": 400,
+  "adjacent_tier_error_share_pct": 84.93,
+  "top_confusion_pairs": [
+    {
+      "true_class": "HIGH",
+      "predicted_class": "MEDIUM",
+      "count": 157,
+      "adjacent_severity": true
+    },
+    {
+      "true_class": "MEDIUM",
+      "predicted_class": "HIGH",
+      "count": 80,
+      "adjacent_severity": true
+    },
+    {
+      "true_class": "HIGH",
+      "predicted_class": "CRITICAL",
+      "count": 57,
+      "adjacent_severity": true
+    },
+    {
+      "true_class": "CRITICAL",
+      "predicted_class": "HIGH",
+      "count": 54,
+      "adjacent_severity": true
+    },
+    {
+      "true_class": "CRITICAL",
+      "predicted_class": "MEDIUM",
+      "count": 39,
+      "adjacent_severity": false
+    },
+    {
+      "true_class": "LOW",
+      "predicted_class": "MEDIUM",
+      "count": 28,
+      "adjacent_severity": true
+    },
+    {
+      "true_class": "MEDIUM",
+      "predicted_class": "CRITICAL",
+      "count": 27,
+      "adjacent_severity": false
+    },
+    {
+      "true_class": "MEDIUM",
+      "predicted_class": "LOW",
+      "count": 24,
+      "adjacent_severity": true
+    }
+  ],
+  "representative_misclassified_cves": [
+    {
+      "cve_id": "CVE-2025-26968",
+      "cwe_id": "CWE-862",
+      "cvss_v3": 7.5,
+      "true_severity": "HIGH",
+      "predicted_severity": "MEDIUM",
+      "confidence": 0.9982,
+      "description_snippet": "Missing Authorization vulnerability in webbernaut Cloak Front End Email allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Cloak Front End Email: from n/a through 1.9.5."
+    },
+    {
+      "cve_id": "CVE-2025-26910",
+      "cwe_id": "CWE-352",
+      "cvss_v3": 6.1,
+      "true_severity": "MEDIUM",
+      "predicted_severity": "HIGH",
+      "confidence": 0.9969,
+      "description_snippet": "Cross-Site Request Forgery (CSRF) vulnerability in Iqonic Design WPBookit allows Stored XSS. This issue affects WPBookit: from n/a through 1.0.1."
+    },
+    {
+      "cve_id": "CVE-2025-30892",
+      "cwe_id": "CWE-502",
+      "cvss_v3": 8.8,
+      "true_severity": "HIGH",
+      "predicted_severity": "CRITICAL",
+      "confidence": 0.9816,
+      "description_snippet": "Deserialization of Untrusted Data vulnerability in magepeopleteam WpTravelly allows Object Injection. This issue affects WpTravelly: from n/a through 1.8.7."
+    },
+    {
+      "cve_id": "CVE-2025-2852",
+      "cwe_id": "CWE-74",
+      "cvss_v3": 4.7,
+      "true_severity": "MEDIUM",
+      "predicted_severity": "CRITICAL",
+      "confidence": 0.9379,
+      "description_snippet": "A vulnerability has been found in SourceCodester Food Ordering Management System up to 1.0 and classified as critical. Affected by this vulnerability is an unknown functionality of the file /admin/menus/view_menu.php. Th"
+    },
+    {
+      "cve_id": "CVE-2025-1619",
+      "cwe_id": "CWE-79",
+      "cvss_v3": 4.8,
+      "true_severity": "MEDIUM",
+      "predicted_severity": "LOW",
+      "confidence": 0.9265,
+      "description_snippet": "The GDPR Cookie Compliance WordPress plugin before 4.15.7 does not sanitise and escape some of its settings, which could allow high privilege users such as admin to perform Stored Cross-Site Scripting attacks even when t"
+    },
+    {
+      "cve_id": "CVE-2025-44895",
+      "cwe_id": "CWE-121",
+      "cvss_v3": 6.5,
+      "true_severity": "MEDIUM",
+      "predicted_severity": "CRITICAL",
+      "confidence": 0.9245,
+      "description_snippet": "FW-WGS-804HPT v1.305b241111 was discovered to contain a stack overflow via the ipv4Aclkey parameter in the web_acl_ipv4BasedAceAdd function."
+    },
+    {
+      "cve_id": "CVE-2025-4160",
+      "cwe_id": "CWE-119",
+      "cvss_v3": 7.3,
+      "true_severity": "HIGH",
+      "predicted_severity": "CRITICAL",
+      "confidence": 0.9216,
+      "description_snippet": "A vulnerability was found in PCMan FTP Server up to 2.0.7. It has been rated as critical. Affected by this issue is some unknown functionality of the component LS Command Handler. The manipulation leads to buffer overflo"
+    },
+    {
+      "cve_id": "CVE-2025-28859",
+      "cwe_id": "CWE-352",
+      "cvss_v3": 8.8,
+      "true_severity": "HIGH",
+      "predicted_severity": "MEDIUM",
+      "confidence": 0.9212,
+      "description_snippet": "Cross-Site Request Forgery (CSRF) vulnerability in CodeVibrant Maintenance Notice allows Cross Site Request Forgery. This issue affects Maintenance Notice: from n/a through 1.0.5."
+    }
+  ]
+}
