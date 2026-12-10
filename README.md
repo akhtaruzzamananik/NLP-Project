@@ -4,6 +4,7 @@
 > **Course:** CSE432: Natural Language Processing — End-to-End Term Project (**Fall 2026**)  
 > **Course Teacher / Supervisor:** **Ms. Samia Nawshin**, Assistant Professor, Dept. of CSE, DIU  
 > **Group Members:** [Akhtaruzzaman Anik](https://github.com/akhtaruzzamananik) (`232-15-252`) · [Al-Javin Nishu](https://github.com/aljavin) (`232-15-226`) · Rayan Ahmed (`232-15-847`) · Alzubair Ahmed (`232-15-591`) · Nafis Sadiq (`232-15-895`)  
+> **Live Web App (Streamlit Cloud):** [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://vulnguard-nlp.streamlit.app/) — **[https://vulnguard-nlp.streamlit.app/](https://vulnguard-nlp.streamlit.app/)**  
 > **Dataset:** [NIST NVD CVE & CWE Corpus (1999–2025) on Hugging Face](https://huggingface.co/datasets/stasvinokur/cve-and-cwe-dataset-1999-2025)
 
 ---
@@ -46,6 +47,8 @@
 ## Visual Showcase
 
 ### VulnGuard NLP — Fluent 5-Page Streamlit Web Application (BreastWise-Inspired Light/Dark UI)
+> **Try it live:** [https://vulnguard-nlp.streamlit.app/](https://vulnguard-nlp.streamlit.app/)
+
 | Overview Bento Hero & Pipeline | Live Prediction Result & XAI Attribution |
 |---|---|
 | ![VulnGuard NLP Overview](outputs/screenshots/app_01_overview.png) | ![VulnGuard NLP Result & XAI](outputs/screenshots/app_tab1_analyzer.png) |

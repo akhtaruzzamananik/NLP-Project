@@ -16,6 +16,7 @@ from src.config import (
     FIGURES_DIR,
     INSTRUCTOR_DESIGNATION,
     INSTRUCTOR_NAME,
+    LIVE_APP_URL,
     PRESENTATION_DIR,
     REPO_URL,
     RESULTS_DIR,
@@ -708,7 +709,7 @@ def main() -> None:
     add_header(
         s16,
         "10. End-to-End Application — VulnGuard NLP (Streamlit)",
-        "BreastWise-Inspired Fluent SOC Workbench — 5 Interactive Views, Light/Dark Mode & Live XAI",
+        f"Live on Streamlit Cloud: {LIVE_APP_URL}  ·  5 Interactive Views, Light/Dark Mode & Live XAI",
         16,
     )
     overview_img = SCREENSHOTS_DIR / "app_01_overview.png"
@@ -801,9 +802,9 @@ def main() -> None:
     bp3.space_before = Pt(2)
 
     bp4 = btf.add_paragraph()
-    bp4.text = f"Supervised by {INSTRUCTOR_NAME} ({INSTRUCTOR_DESIGNATION})   |   {REPO_URL}"
+    bp4.text = f"Supervised by {INSTRUCTOR_NAME} ({INSTRUCTOR_DESIGNATION})  |  Live App: {LIVE_APP_URL}  |  {REPO_URL}"
     bp4.font.name = "Segoe UI"
-    bp4.font.size = Pt(10.8)
+    bp4.font.size = Pt(10.0)
     bp4.font.color.rgb = RGBColor(226, 232, 240)
     bp4.alignment = PP_ALIGN.CENTER
     bp4.space_before = Pt(5)

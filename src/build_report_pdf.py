@@ -50,6 +50,7 @@ from src.config import (
     HF_DATASET_URL,
     INSTRUCTOR_DESIGNATION,
     INSTRUCTOR_NAME,
+    LIVE_APP_URL,
     PROJECT_TITLE,
     REPO_URL,
     REPORT_DIR,
@@ -767,10 +768,11 @@ def build_cover_page(rb: ReportBuilder) -> None:
         [Paragraph("II. Group Members", s["cov_lbl"]), members_tbl],
         [Paragraph("III. Course Teacher", s["cov_lbl"]), teacher_tbl],
         [
-            Paragraph("IV. Course &amp; Repository", s["cov_lbl"]),
+            Paragraph("IV. Course, Repo &amp; App", s["cov_lbl"]),
             Paragraph(
                 f"<b>{COURSE_CODE}</b> &nbsp;|&nbsp; "
-                f'<font color="#0D4774">{REPO_URL}</font>',
+                f'<a href="{REPO_URL}" color="#0D4774">{REPO_URL}</a><br/>'
+                f'<b>Live Web App:</b> <a href="{LIVE_APP_URL}" color="#0D4774">{LIVE_APP_URL}</a>',
                 s["cov_val"],
             ),
         ],
@@ -1872,11 +1874,13 @@ def build_report() -> None:
     fig_ref = f"Figures {next_fig}–{end_fig}" if len(app_shots) > 1 else f"Figure {next_fig}"
 
     rb.body(
-        f"To operationalize our trained NLP models for security analysts, we engineered and locally "
-        f"verified <b>VulnGuard NLP</b> ({code_inline('app.py')}), an interactive five-view "
-        "<b>Fluent Streamlit</b> web application serving cached inference pipelines across seven "
-        "selectable architectures (Hybrid Multi-Family Ensemble, Tuned Logistic Regression, Tuned "
-        "LightGBM, Calibrated Linear SVM, Tuned TextCNN, BiLSTM-Attention, and Fine-Tuned BERT). "
+        f"To operationalize our trained NLP models for security analysts, we engineered, locally "
+        f"verified, and publicly deployed <b>VulnGuard NLP</b> ({code_inline('app.py')}) on "
+        f'<b>Streamlit Community Cloud</b> at <a href="{LIVE_APP_URL}" color="#0D4774"><b>{LIVE_APP_URL}</b></a>, '
+        "an interactive five-view <b>Fluent Streamlit</b> web application serving cached inference "
+        "pipelines across selectable architectures (Hybrid Multi-Family Ensemble, Tuned Logistic "
+        "Regression, Tuned LightGBM, Calibrated Linear SVM, plus local PyTorch TextCNN, "
+        "BiLSTM-Attention, and Fine-Tuned BERT). "
         f"The platform organizes operational SOC workflows across five cohesive views ({fig_ref}; "
         "additional views in Appendix C):"
     )
@@ -2038,7 +2042,9 @@ def build_report() -> None:
     rb.body(
         "All source modules, notebooks, experiment logs, high-resolution figures, presentation "
         "slides, and this academic PDF report are version-controlled at "
-        f'<font color="#0D4774"><b>{REPO_URL}</b></font>. Verified local environment: Windows 11, '
+        f'<a href="{REPO_URL}" color="#0D4774"><b>{REPO_URL}</b></a>, and the live interactive '
+        f'application is publicly hosted at <a href="{LIVE_APP_URL}" color="#0D4774"><b>{LIVE_APP_URL}</b></a>. '
+        "Verified local environment: Windows 11, "
         "Intel Core i5-1135G7 (4C/8T), 8 GB RAM, Python 3.14.6, PyTorch 2.15.0+cpu, Transformers "
         "5.27.0, Scikit-Learn 1.9.1, LightGBM 4.7.0, Optuna 5.1.0, SHAP 0.54.1, LIME 0.2.0.1, "
         "Streamlit 1.68.0, NLTK 3.10.4, ReportLab 5.1.3."

@@ -79,6 +79,7 @@ INSTRUCTOR_NAME = "Ms. Samia Nawshin"
 INSTRUCTOR_DESIGNATION = "Assistant Professor, Dept. of CSE, DIU"
 DIU_LOGO_PATH = PROJECT_ROOT / "assets" / "diu_logo.png"
 REPO_URL = "https://github.com/akhtaruzzamananik/NLP-Project"
+LIVE_APP_URL = "https://vulnguard-nlp.streamlit.app/"
 TEAM_MEMBERS = [
     {"initials": "AA", "name": "Akhtaruzzaman Anik", "student_id": "232-15-252", "email": "akhtaruzzamananik31@gmail.com", "github": "akhtaruzzamananik", "role": "Architecture, EDA, Modeling, Tuning & App Engineering"},
     {"initials": "AN", "name": "Al-Javin Nishu", "student_id": "232-15-226", "email": "aljavin2002@gmail.com", "github": "aljavin", "role": "Dataset Pipeline, Feature Engineering, Deep Learning & XAI"},
