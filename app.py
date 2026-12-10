@@ -20,10 +20,8 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-import torch
 from lime.lime_text import LimeTextExplainer
 from scipy.sparse import csr_matrix, hstack
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from src.config import (
     COURSE_CODE,
@@ -47,19 +45,41 @@ from src.config import (
     TEST_SPLIT_PATH,
     UNIVERSITY_NAME,
 )
-from src.dl_models import (
-    UNK_IDX,
-    BiLSTMAttention,
-    TextCNN,
-    load_word2vec_embedding_matrix,
-)
 from src.text_utils import (
     DOMAIN_FEATURE_NAMES,
     CyberDomainFeatureExtractor,
     preprocess_lemmatize,
 )
 
-torch.set_num_threads(CPU_TORCH_THREADS)
+# Optional deep-learning / transformer backends (loaded locally when checkpoints + torch exist;
+# skipped cleanly on lightweight Streamlit Community Cloud containers)
+try:
+    import torch
+    from src.dl_models import (
+        UNK_IDX,
+        BiLSTMAttention,
+        TextCNN,
+        load_word2vec_embedding_matrix,
+    )
+
+    torch.set_num_threads(CPU_TORCH_THREADS)
+    _HAS_TORCH = True
+except ImportError:
+    torch = None  # type: ignore[assignment]
+    UNK_IDX = 1
+    BiLSTMAttention = None  # type: ignore[assignment]
+    TextCNN = None  # type: ignore[assignment]
+    load_word2vec_embedding_matrix = None  # type: ignore[assignment]
+    _HAS_TORCH = False
+
+try:
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+    _HAS_TRANSFORMERS = True
+except ImportError:
+    AutoModelForSequenceClassification = None  # type: ignore[assignment]
+    AutoTokenizer = None  # type: ignore[assignment]
+    _HAS_TRANSFORMERS = False
 
 # ---------------------------------------------------------------------------
 # Navigation, Presets & Domain Metadata
@@ -1739,9 +1759,11 @@ def load_classical_bundle() -> dict[str, Any]:
     }
 
 
-@st.cache_resource(show_spinner="Loading PyTorch Deep Learning checkpoints...")
+@st.cache_resource(show_spinner=False)
 def load_dl_bundle() -> dict[str, Any]:
     out: dict[str, Any] = {}
+    if not _HAS_TORCH:
+        return out
     vocab_p = MODELS_DIR / "w2v_vocab.json"
     emb_p = MODELS_DIR / "w2v_embeddings.npy"
     if vocab_p.exists() and emb_p.exists():
@@ -1768,8 +1790,10 @@ def load_dl_bundle() -> dict[str, Any]:
     return out
 
 
-@st.cache_resource(show_spinner="Loading Fine-Tuned BERT Transformer...")
+@st.cache_resource(show_spinner=False)
 def load_bert_bundle() -> dict[str, Any]:
+    if not (_HAS_TORCH and _HAS_TRANSFORMERS):
+        return {}
     bert_dir = MODELS_DIR / "bert_finetuned"
     if bert_dir.exists() and (bert_dir / "config.json").exists():
         tok = AutoTokenizer.from_pretrained(str(bert_dir))

@@ -65,7 +65,9 @@ NLP-Project/
 ├── assets/
 │   └── diu_logo.png                                 # Official Daffodil International University (DIU) Crest Logo
 ├── PROJECT_PLAN.md                                  # Detailed Phase 0–9 execution blueprint
-├── requirements.txt                                 # Pinned Python dependencies
+├── requirements.txt                                 # Lightweight Streamlit Cloud & app runtime dependencies
+├── requirements-dev.txt                             # Full training, PyTorch/BERT, report & PPTX dependencies
+├── packages.txt                                     # Linux system packages for Streamlit Cloud (libgomp1 for LightGBM)
 ├── data/
 │   ├── README_DATASET.md                            # Dataset provenance, filtering audit & citations
 │   ├── cve_cvss3_clean.parquet                      # 12,137 real 2025 NVD CVSS v3.x records
@@ -105,7 +107,7 @@ NLP-Project/
 ## Quickstart & Reproducibility
 
 ```bash
-# 1. Clone repository & install dependencies
+# 1. Clone repository & install app runtime dependencies
 git clone https://github.com/akhtaruzzamananik/NLP-Project.git
 cd NLP-Project
 python -m venv .venv
@@ -115,7 +117,8 @@ pip install -r requirements.txt
 # 2. Launch the interactive Streamlit application immediately (pre-trained lightweight models included!)
 streamlit run app.py
 
-# 3. (Optional) Reproduce the entire pipeline end-to-end from raw Hugging Face data
+# 3. (Optional) Reproduce the entire training, DL/BERT, XAI, report & PPTX pipeline
+pip install -r requirements-dev.txt
 python -m src.01_download_data --min-year 2025 --max-year 2025
 python -m src.02_eda
 python -m src.03_preprocess_features

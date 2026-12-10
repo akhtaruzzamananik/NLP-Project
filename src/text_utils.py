@@ -8,10 +8,13 @@ zero training-serving skew.
 from __future__ import annotations
 
 import re
+import tempfile
+from pathlib import Path
 from typing import Iterable
 
 from src.config import HF_CACHE_DIR  # noqa: F401 (sets NLTK_DATA env var)
 
+import nltk
 import numpy as np
 from nltk.corpus import stopwords
 from nltk.stem import SnowballStemmer, WordNetLemmatizer
@@ -23,9 +26,51 @@ SECURITY_KEEP_WORDS = {
     "all", "any", "only", "under", "above", "below", "between",
 }
 
+_NLTK_READY = False
 _STOPWORDS_CACHE: set[str] | None = None
 _LEMMATIZER = WordNetLemmatizer()
 _STEMMER = SnowballStemmer("english")
+
+
+def ensure_nltk_resources() -> None:
+    """Ensure required NLTK corpora exist (auto-downloads cleanly on Streamlit Cloud)."""
+    global _NLTK_READY
+    if _NLTK_READY:
+        return
+
+    needed = [
+        ("corpora/stopwords", "stopwords"),
+        ("corpora/wordnet", "wordnet"),
+        ("corpora/omw-1.4", "omw-1.4"),
+    ]
+    missing: list[str] = []
+    for res_path, pkg in needed:
+        try:
+            nltk.data.find(res_path)
+        except LookupError:
+            missing.append(pkg)
+
+    if missing:
+        target_dir = HF_CACHE_DIR / "nltk_data"
+        try:
+            target_dir.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            target_dir = Path(tempfile.gettempdir()) / "nltk_data"
+            target_dir.mkdir(parents=True, exist_ok=True)
+
+        target_str = str(target_dir)
+        if target_str not in nltk.data.path:
+            nltk.data.path.insert(0, target_str)
+
+        for pkg in missing:
+            try:
+                nltk.download(pkg, download_dir=target_str, quiet=True)
+            except Exception:
+                # Best-effort fallback (e.g., omw-1.4 is optional on newer NLTK wordnet)
+                if pkg != "omw-1.4":
+                    raise
+
+    _NLTK_READY = True
 
 URL_RE = re.compile(r"https?://\S+|www\.\S+", flags=re.IGNORECASE)
 HEX_RE = re.compile(r"\b0x[0-9a-f]+\b|\b[0-9a-f]{12,}\b", flags=re.IGNORECASE)
@@ -43,6 +88,7 @@ FUNC_OR_FILE_RE = re.compile(
 def get_security_stopwords() -> set[str]:
     global _STOPWORDS_CACHE
     if _STOPWORDS_CACHE is None:
+        ensure_nltk_resources()
         base = set(stopwords.words("english"))
         _STOPWORDS_CACHE = base - SECURITY_KEEP_WORDS
     return _STOPWORDS_CACHE
@@ -69,6 +115,7 @@ def clean_text_basic(text: str) -> str:
 
 def preprocess_lemmatize(text: str) -> str:
     """Clean, tokenize, remove security-aware stopwords, and WordNet-lemmatize."""
+    ensure_nltk_resources()
     sw = get_security_stopwords()
     cleaned = clean_text_basic(text)
     tokens = [
