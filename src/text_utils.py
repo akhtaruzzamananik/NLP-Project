@@ -26,51 +26,112 @@ SECURITY_KEEP_WORDS = {
     "all", "any", "only", "under", "above", "below", "between",
 }
 
-_NLTK_READY = False
+# Exact canonical NLTK English stopwords (198 terms) embedded as zero-I/O fallback so
+# Streamlit Community Cloud never crashes with LookupError if nltk_data is unavailable.
+_FALLBACK_ENGLISH_STOPWORDS: frozenset[str] = frozenset({
+    "a", "about", "above", "after", "again", "against", "ain", "all", "am", "an", "and",
+    "any", "are", "aren", "aren't", "as", "at", "be", "because", "been", "before", "being",
+    "below", "between", "both", "but", "by", "can", "couldn", "couldn't", "d", "did",
+    "didn", "didn't", "do", "does", "doesn", "doesn't", "doing", "don", "don't", "down",
+    "during", "each", "few", "for", "from", "further", "had", "hadn", "hadn't", "has",
+    "hasn", "hasn't", "have", "haven", "haven't", "having", "he", "he'd", "he'll", "he's",
+    "her", "here", "hers", "herself", "him", "himself", "his", "how", "i", "i'd", "i'll",
+    "i'm", "i've", "if", "in", "into", "is", "isn", "isn't", "it", "it'd", "it'll", "it's",
+    "its", "itself", "just", "ll", "m", "ma", "me", "mightn", "mightn't", "more", "most",
+    "mustn", "mustn't", "my", "myself", "needn", "needn't", "no", "nor", "not", "now", "o",
+    "of", "off", "on", "once", "only", "or", "other", "our", "ours", "ourselves", "out",
+    "over", "own", "re", "s", "same", "shan", "shan't", "she", "she'd", "she'll", "she's",
+    "should", "should've", "shouldn", "shouldn't", "so", "some", "such", "t", "than",
+    "that", "that'll", "the", "their", "theirs", "them", "themselves", "then", "there",
+    "these", "they", "they'd", "they'll", "they're", "they've", "this", "those", "through",
+    "to", "too", "under", "until", "up", "ve", "very", "was", "wasn", "wasn't", "we",
+    "we'd", "we'll", "we're", "we've", "were", "weren", "weren't", "what", "when", "where",
+    "which", "while", "who", "whom", "why", "will", "with", "won", "won't", "wouldn",
+    "wouldn't", "y", "you", "you'd", "you'll", "you're", "you've", "your", "yours",
+    "yourself", "yourselves",
+})
+
+_NLTK_CHECKED = False
+_WORDNET_AVAILABLE = False
 _STOPWORDS_CACHE: set[str] | None = None
 _LEMMATIZER = WordNetLemmatizer()
 _STEMMER = SnowballStemmer("english")
 
 
+def _pick_writable_nltk_dir() -> Path | None:
+    """Return the first guaranteed-writable directory for runtime NLTK downloads."""
+    candidates = [
+        Path(tempfile.gettempdir()) / "vulnguard_nltk_data",
+        Path.home() / "nltk_data",
+        HF_CACHE_DIR / "nltk_data",
+    ]
+    for cand in candidates:
+        try:
+            cand.mkdir(parents=True, exist_ok=True)
+            probe = cand / ".write_probe"
+            probe.write_text("ok", encoding="utf-8")
+            probe.unlink(missing_ok=True)
+            return cand
+        except OSError:
+            continue
+    return None
+
+
+def _wordnet_works() -> bool:
+    try:
+        return bool(_LEMMATIZER.lemmatize("vulnerabilities"))
+    except LookupError:
+        return False
+
+
 def ensure_nltk_resources() -> None:
-    """Ensure required NLTK corpora exist (auto-downloads cleanly on Streamlit Cloud)."""
-    global _NLTK_READY
-    if _NLTK_READY:
+    """Ensure NLTK WordNet/stopwords are discoverable; never crash on read-only or offline hosts."""
+    global _NLTK_CHECKED, _WORDNET_AVAILABLE
+    if _NLTK_CHECKED:
         return
 
-    needed = [
-        ("corpora/stopwords", "stopwords"),
-        ("corpora/wordnet", "wordnet"),
-        ("corpora/omw-1.4", "omw-1.4"),
-    ]
-    missing: list[str] = []
-    for res_path, pkg in needed:
-        try:
-            nltk.data.find(res_path)
-        except LookupError:
-            missing.append(pkg)
+    # Always register local project cache & temp cache in nltk.data.path even if nltk was
+    # imported before src.config set os.environ["NLTK_DATA"].
+    for p in (
+        HF_CACHE_DIR / "nltk_data",
+        Path(tempfile.gettempdir()) / "vulnguard_nltk_data",
+        Path.home() / "nltk_data",
+    ):
+        p_str = str(p)
+        if p.exists() and p_str not in nltk.data.path:
+            nltk.data.path.insert(0, p_str)
 
-    if missing:
-        target_dir = HF_CACHE_DIR / "nltk_data"
-        try:
-            target_dir.mkdir(parents=True, exist_ok=True)
-        except OSError:
-            target_dir = Path(tempfile.gettempdir()) / "nltk_data"
-            target_dir.mkdir(parents=True, exist_ok=True)
+    if _wordnet_works():
+        _WORDNET_AVAILABLE = True
+        _NLTK_CHECKED = True
+        return
 
+    target_dir = _pick_writable_nltk_dir()
+    if target_dir is not None:
         target_str = str(target_dir)
         if target_str not in nltk.data.path:
             nltk.data.path.insert(0, target_str)
-
-        for pkg in missing:
+        for pkg in ("wordnet", "stopwords"):
             try:
                 nltk.download(pkg, download_dir=target_str, quiet=True)
             except Exception:
-                # Best-effort fallback (e.g., omw-1.4 is optional on newer NLTK wordnet)
-                if pkg != "omw-1.4":
-                    raise
+                pass
 
-    _NLTK_READY = True
+    _WORDNET_AVAILABLE = _wordnet_works()
+    _NLTK_CHECKED = True
+
+
+def _fallback_lemmatize(tok: str) -> str:
+    """Lightweight rule-based noun singularizer used only if WordNet cannot be loaded."""
+    if len(tok) <= 3:
+        return tok
+    if tok.endswith("ies") and len(tok) > 4:
+        return tok[:-3] + "y"
+    if tok.endswith(("sses", "xes", "zes", "ches", "shes")) and len(tok) > 4:
+        return tok[:-2]
+    if tok.endswith("s") and not tok.endswith(("ss", "us", "is", "xs")):
+        return tok[:-1]
+    return tok
 
 URL_RE = re.compile(r"https?://\S+|www\.\S+", flags=re.IGNORECASE)
 HEX_RE = re.compile(r"\b0x[0-9a-f]+\b|\b[0-9a-f]{12,}\b", flags=re.IGNORECASE)
@@ -89,7 +150,10 @@ def get_security_stopwords() -> set[str]:
     global _STOPWORDS_CACHE
     if _STOPWORDS_CACHE is None:
         ensure_nltk_resources()
-        base = set(stopwords.words("english"))
+        try:
+            base = set(stopwords.words("english"))
+        except LookupError:
+            base = set(_FALLBACK_ENGLISH_STOPWORDS)
         _STOPWORDS_CACHE = base - SECURITY_KEEP_WORDS
     return _STOPWORDS_CACHE
 
@@ -118,8 +182,9 @@ def preprocess_lemmatize(text: str) -> str:
     ensure_nltk_resources()
     sw = get_security_stopwords()
     cleaned = clean_text_basic(text)
+    lem_fn = _LEMMATIZER.lemmatize if _WORDNET_AVAILABLE else _fallback_lemmatize
     tokens = [
-        _LEMMATIZER.lemmatize(tok)
+        lem_fn(tok)
         for tok in cleaned.split()
         if len(tok) > 1 and tok not in sw and not tok.isdigit()
     ]
