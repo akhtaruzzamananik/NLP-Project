@@ -1,8 +1,9 @@
 # 🛡️ VulnGuard NLP — Automated Multi-Class CVE Vulnerability Severity Classification with Explainable AI
 
-> **CSE432: Natural Language Processing — End-to-End Term Project**  
-> **Department of Computer Science and Engineering**  
-> **Team:** [Akhtaruzzaman Anik](https://github.com/akhtaruzzamananik) & [Al-Javin](https://github.com/aljavin)  
+> **University:** Daffodil International University (DIU) — Department of Computer Science and Engineering  
+> **Course:** CSE432: Natural Language Processing — End-to-End Term Project (**Fall 2026**)  
+> **Course Teacher / Supervisor:** **Ms. Samia Nawshin**, Assistant Professor, Dept. of CSE, DIU  
+> **Group Members:** [Akhtaruzzaman Anik](https://github.com/akhtaruzzamananik) (`232-15-252`) · [Al-Javin Nishu](https://github.com/aljavin) (`232-15-226`) · Rayan Ahmed (`232-15-847`) · Alzubair Ahmed (`232-15-591`) · Nafis Sadiq (`232-15-895`)  
 > **Dataset:** [NIST NVD CVE & CWE Corpus (1999–2025) on Hugging Face](https://huggingface.co/datasets/stasvinokur/cve-and-cwe-dataset-1999-2025)
 
 ---
@@ -17,7 +18,8 @@
 - **10 Models Across 7 Algorithm Families + Meta-Ensemble:** Linear (`Logistic Regression`, `Calibrated Linear SVM`), Probabilistic (`Multinomial NB`, `Complement NB`), Tree (`Decision Tree`), Ensemble/Boosting (`Random Forest`, `LightGBM`), Deep Learning CNN (`TextCNN`), Deep Learning RNN (`BiLSTM-Attention`), Transformer (`Fine-Tuned MiniLM-L6 BERT`), and a 5-Family Soft-Voting Meta-Ensemble.
 - **4 Hyperparameter Tuning Strategies:** `GridSearchCV` (+4.48 pts Macro-F1 on LR), `RandomizedSearchCV` (+3.49 pts Macro-F1 & **0.9001 ROC-AUC** on RF), `Optuna` Bayesian Optimization (LightGBM), and Structured Neural Search (`TextCNN`).
 - **4 Explainable AI Methods:** Local **LIME** case studies, Global **LinearSHAP**, Directional **TreeSHAP** validating FIRST CVSS v3.1 logic, and **BiLSTM / 12-Head BERT Attention Saliency Heatmaps**.
-- **Interactive Streamlit SOC Workbench (`app.py`):** Live CVE analysis (~51 ms/CVE), inline XAI word highlighting, live LIME toggle, bulk CSV triage & export, benchmark explorer, and EDA/XAI viewer.
+- **BreastWise-Inspired Fluent Streamlit SOC Workbench (`app.py`):** 5 interactive pages with Light/Dark mode toggle, custom SVG iconography, Bento Hero overview, 7 live selectable models (~51 ms/CVE), real-time token attribution, BiLSTM/BERT attention & on-demand LIME, bulk CSV triage & export, and interactive Plotly benchmark/XAI explorers.
+- **DIU Overleaf-Style Academic PDF Report & 17-Slide Deck:** Publication-grade 17-section academic report (`report/CSE432_NLP_Project_Report.pdf`) featuring the official DIU crest cover page, IEEE-inspired academic typesetting, numbered tables/figures, and references, paired with a 17-slide widescreen presentation (`presentation/CSE432_NLP_Presentation.pptx`) and fully executed Jupyter Notebook.
 
 ---
 
@@ -43,8 +45,10 @@
 
 ## Visual Showcase
 
-### VulnGuard NLP — Live Interactive Streamlit Application
-![VulnGuard NLP Live Analyzer](outputs/screenshots/app_tab1_analyzer.png)
+### VulnGuard NLP — Fluent 5-Page Streamlit Web Application (BreastWise-Inspired Light/Dark UI)
+| Overview Bento Hero & Pipeline | Live Prediction Result & XAI Attribution |
+|---|---|
+| ![VulnGuard NLP Overview](outputs/screenshots/app_01_overview.png) | ![VulnGuard NLP Result & XAI](outputs/screenshots/app_tab1_analyzer.png) |
 
 ### Model Leaderboard & Directional TreeSHAP Explainability
 | Master Model Comparison | TreeSHAP Cybersecurity Domain Attribution |
@@ -57,7 +61,9 @@
 
 ```text
 NLP-Project/
-├── app.py                                           # Interactive Streamlit Web App (VulnGuard NLP)
+├── app.py                                           # BreastWise-Inspired Fluent Streamlit Web App (5 Interactive Views)
+├── assets/
+│   └── diu_logo.png                                 # Official Daffodil International University (DIU) Crest Logo
 ├── PROJECT_PLAN.md                                  # Detailed Phase 0–9 execution blueprint
 ├── requirements.txt                                 # Pinned Python dependencies
 ├── data/
@@ -83,9 +89,9 @@ NLP-Project/
 ├── notebooks/
 │   └── CSE432_CVE_Severity_NLP_Pipeline.ipynb       # Fully executed end-to-end Jupyter Notebook
 ├── report/
-│   └── CSE432_NLP_Project_Report.pdf                # Complete 17-section Academic Project Report (PDF)
+│   └── CSE432_NLP_Project_Report.pdf                # DIU Overleaf-Style 17-Section Academic Project Report (PDF)
 ├── presentation/
-│   └── CSE432_NLP_Presentation.pptx                 # 17-slide Widescreen Presentation Deck
+│   └── CSE432_NLP_Presentation.pptx                 # 17-Slide Widescreen Presentation Deck (with DIU Crest)
 ├── models/                                          # Lightweight serialized vectorizers & tuned models
 └── outputs/
     ├── figures/                                     # 23 publication-grade 300 DPI plots
@@ -123,12 +129,17 @@ python -m src.09_xai_analysis
 
 ---
 
-## Contributors
+## Group Members & Supervision
 
-| Collaborator | GitHub | Core Contributions |
-|---|---|---|
-| **Akhtaruzzaman Anik** | [@akhtaruzzamananik](https://github.com/akhtaruzzamananik) | Repo Architecture, EDA & 7 Visual Analytics, 7 Classical/Ensemble Models, Hyperparameter Tuning & Master Evaluation, Streamlit Web App, 17-Section PDF Report & README |
-| **Al-Javin** | [@aljavin](https://github.com/aljavin) | Environment & NVD Dataset Ingestion, Preprocessing & 5 Feature Representations (Word2Vec/BERT/Domain), PyTorch TextCNN, BiLSTM-Attention & Fine-Tuned BERT, 4-Method XAI Suite, Executed Notebook & 17-Slide Presentation |
+**Supervised By:** **Ms. Samia Nawshin**, Assistant Professor, Department of Computer Science and Engineering, Daffodil International University (DIU)
+
+| # | Group Member | Student ID | GitHub | Core Contributions |
+|---:|---|---|---|---|
+| 1 | **Akhtaruzzaman Anik** | `232-15-252` | [@akhtaruzzamananik](https://github.com/akhtaruzzamananik) | Architecture, EDA & 7 Visual Analytics, 7 Classical/Ensemble Models, Hyperparameter Tuning, BreastWise-Inspired Fluent Streamlit App & DIU Overleaf-Style Academic PDF Report |
+| 2 | **Al-Javin Nishu** | `232-15-226` | [@aljavin](https://github.com/aljavin) | Dataset Ingestion & CVSS v3.x Audit, Preprocessing & 5 Feature Representations (Word2Vec/BERT/Domain), PyTorch TextCNN, BiLSTM-Attention & Fine-Tuned BERT, 4-Method XAI Suite |
+| 3 | **Rayan Ahmed** | `232-15-847` | — | Explainability (LIME, LinearSHAP, TreeSHAP & Neural Attention) & Boundary Error Auditing |
+| 4 | **Alzubair Ahmed** | `232-15-591` | — | Hyperparameter Optimization (Grid/Random/Optuna/DL) & Unified Held-Out Benchmark Verification |
+| 5 | **Nafis Sadiq** | `232-15-895` | — | Technical Documentation, Academic Visualization Formatting, Executed Notebook & 17-Slide Presentation |
 
 ## Citation & License
 - NIST National Vulnerability Database (NVD): https://nvd.nist.gov/

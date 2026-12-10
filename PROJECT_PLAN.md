@@ -1,12 +1,18 @@
 # CSE432: Natural Language Processing — Complete End-to-End Project Plan
 
 > **Project Title:** **VulnGuard NLP: Automated Multi-Class CVE Vulnerability Severity Classification with Explainable AI**  
-> **Course:** CSE432 — Natural Language Processing (Department of Computer Science and Engineering)  
+> **University:** Daffodil International University (DIU)  
+> **Department:** Department of Computer Science and Engineering  
+> **Course:** CSE432 — Natural Language Processing (**Fall 2026**)  
+> **Course Teacher / Supervisor:** **Ms. Samia Nawshin**, Assistant Professor, Dept. of CSE, DIU  
 > **Domain:** Cybersecurity (National Vulnerability Database — Software Vulnerability Triage)  
 > **Task Type:** 4-Class Supervised Text Classification (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`)  
-> **Collaborators:**
-> - **Member A:** Akhtaruzzaman Anik (`akhtaruzzamananik31@gmail.com`)
-> - **Member B:** Al-Javin (`aljavin2002@gmail.com` — [https://github.com/aljavin](https://github.com/aljavin))
+> **Group Members (5):**
+> 1. **Akhtaruzzaman Anik** — Student ID: `232-15-252` (`akhtaruzzamananik31@gmail.com` — [github.com/akhtaruzzamananik](https://github.com/akhtaruzzamananik)) — *Architecture, EDA, Modeling, Tuning & App Engineering*
+> 2. **Al-Javin Nishu** — Student ID: `232-15-226` (`aljavin2002@gmail.com` — [github.com/aljavin](https://github.com/aljavin)) — *Dataset Pipeline, Feature Engineering, Deep Learning & XAI*
+> 3. **Rayan Ahmed** — Student ID: `232-15-847` — *Explainability (LIME/SHAP/Attention) & Error Auditing*
+> 4. **Alzubair Ahmed** — Student ID: `232-15-591` — *Hyperparameter Optimization & Benchmark Verification*
+> 5. **Nafis Sadiq** — Student ID: `232-15-895` — *Technical Documentation, Visualization & Presentation*
 > **Target Environment:** Local Windows PC — Intel Core i5-1135G7 (4C/8T), 8 GB RAM (CPU-only), Python 3.14.6, Workspace on `D:\NLP Project` (86+ GB free)  
 > **Repository:** `https://github.com/akhtaruzzamananik/NLP-Project.git`  
 > **Reference Guideline:** `CSE432_NLP_Project_Guidelines.pdf`
@@ -44,7 +50,9 @@ D:\NLP Project\
 ├── README.md                         # Professional GitHub repo README with setup, results & screenshots
 ├── requirements.txt                  # Pinned Python dependencies
 ├── CSE432_NLP_Project_Guidelines.pdf # Official course guideline
-├── app.py                            # End-to-End Streamlit Web Application (VulnGuard NLP)
+├── app.py                            # End-to-End BreastWise-Inspired Fluent Streamlit Web Application (VulnGuard NLP)
+├── assets/
+│   └── diu_logo.png                  # Official Daffodil International University (DIU) Crest Logo
 ├── data/
 │   ├── README_DATASET.md             # Dataset provenance, license, citation, download command
 │   ├── cve_cvss3_clean.parquet       # Filtered real-world CVSS v3 dataset (compact Parquet)
@@ -395,4 +403,4 @@ D:\NLP Project\
 Before we execute **Phase 0**, please confirm/share:
 1. **GitHub Repository URL:** `https://github.com/akhtaruzzamananik/NLP-Project.git` *(Confirmed)*
 2. **`aljavin`'s Git Author Name & Email:** `Al-Javin <aljavin2002@gmail.com>` *(Confirmed)*
-3. **Cover Page Details (can be shared now or before Phase 9):** University name, Student IDs for both members, Course Instructor's name, Section/Group number, and Submission Date.
+3. **Cover Page Details:** University: **Daffodil International University (DIU)**, Department: **Dept. of CSE**, Semester: **Fall 2026**, Course Teacher / Supervisor: **Ms. Samia Nawshin (Assistant Professor, Dept. of CSE, DIU)**, Group Members: **Akhtaruzzaman Anik (`232-15-252`)**, **Al-Javin Nishu (`232-15-226`)**, **Rayan Ahmed (`232-15-847`)**, **Alzubair Ahmed (`232-15-591`)**, **Nafis Sadiq (`232-15-895`)** *(Confirmed)*.

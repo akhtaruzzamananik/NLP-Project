@@ -10,10 +10,19 @@ import json
 from pathlib import Path
 
 from src.config import (
+    COURSE_CODE,
+    DEPARTMENT_NAME,
+    DIU_LOGO_PATH,
     FIGURES_DIR,
+    INSTRUCTOR_DESIGNATION,
+    INSTRUCTOR_NAME,
     PRESENTATION_DIR,
+    REPO_URL,
     RESULTS_DIR,
     SCREENSHOTS_DIR,
+    SEMESTER_LABEL,
+    TEAM_MEMBERS,
+    UNIVERSITY_NAME,
     ensure_directories,
 )
 
@@ -81,7 +90,7 @@ def add_header(slide, title: str, subtitle: str, page_num: int, total_pages: int
     ft = slide.shapes.add_textbox(Inches(0.55), Inches(7.14), Inches(12.23), Inches(0.28))
     ftf = ft.text_frame
     fp = ftf.paragraphs[0]
-    fp.text = f"CSE432: Natural Language Processing  |  VulnGuard NLP (Akhtaruzzaman Anik & Al-Javin)          Slide {page_num} / {total_pages}"
+    fp.text = f"CSE432: Natural Language Processing  |  Daffodil International University (Dept. of CSE)  |  VulnGuard NLP          Slide {page_num} / {total_pages}"
     fp.font.name = "Segoe UI"
     fp.font.size = Pt(9)
     fp.font.color.rgb = TEXT_MUTED
@@ -219,56 +228,176 @@ def main() -> None:
     accent_bar.fill.fore_color.rgb = CYAN_ACCENT
     accent_bar.line.fill.background()
 
-    badge = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.9), Inches(0.95), Inches(5.3), Inches(0.48))
+    # University & Department Header (top-left)
+    uni_tb = s1.shapes.add_textbox(Inches(0.80), Inches(0.42), Inches(9.90), Inches(0.68))
+    uni_tf = uni_tb.text_frame
+    uni_tf.word_wrap = True
+    uni_tf.margin_left = uni_tf.margin_top = uni_tf.margin_right = uni_tf.margin_bottom = 0
+    up1 = uni_tf.paragraphs[0]
+    up1.text = f"{UNIVERSITY_NAME.upper()}  —  {DEPARTMENT_NAME}"
+    up1.font.name = "Segoe UI"
+    up1.font.size = Pt(12.5)
+    up1.font.bold = True
+    up1.font.color.rgb = RGBColor(125, 211, 252)
+
+    badge = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.80), Inches(0.95), Inches(6.05), Inches(0.44))
     badge.fill.solid()
     badge.fill.fore_color.rgb = NAVY_MID
     badge.line.color.rgb = CYAN_ACCENT
+    badge.line.width = Pt(1.2)
     bp = badge.text_frame.paragraphs[0]
-    bp.text = "CSE432: NATURAL LANGUAGE PROCESSING  |  TERM PROJECT"
+    bp.text = f"{COURSE_CODE.upper()}  |  TERM PROJECT ({SEMESTER_LABEL.upper()})"
     bp.font.name = "Segoe UI"
-    bp.font.size = Pt(11.5)
+    bp.font.size = Pt(10.8)
     bp.font.bold = True
     bp.font.color.rgb = CYAN_ACCENT
     bp.alignment = PP_ALIGN.CENTER
 
-    tb1 = s1.shapes.add_textbox(Inches(0.9), Inches(1.7), Inches(11.4), Inches(2.5))
+    # Official DIU Crest Logo (top-right inside crisp white emblem badge)
+    if DIU_LOGO_PATH.exists():
+        logo_card = s1.shapes.add_shape(
+            MSO_SHAPE.ROUNDED_RECTANGLE, Inches(11.12), Inches(0.42), Inches(1.58), Inches(1.58)
+        )
+        logo_card.fill.solid()
+        logo_card.fill.fore_color.rgb = WHITE
+        logo_card.line.color.rgb = CYAN_ACCENT
+        logo_card.line.width = Pt(1.8)
+        add_picture_fit(s1, DIU_LOGO_PATH, 11.24, 0.54, 1.34, 1.34)
+
+    # Project Title & Subtitle
+    tb1 = s1.shapes.add_textbox(Inches(0.80), Inches(1.62), Inches(10.05), Inches(2.15))
     tf1 = tb1.text_frame
     tf1.word_wrap = True
+    tf1.margin_left = tf1.margin_top = tf1.margin_right = tf1.margin_bottom = 0
     p = tf1.paragraphs[0]
     p.text = "VulnGuard NLP"
     p.font.name = "Segoe UI"
-    p.font.size = Pt(46)
+    p.font.size = Pt(44)
     p.font.bold = True
     p.font.color.rgb = WHITE
 
     p2 = tf1.add_paragraph()
     p2.text = "Automated Multi-Class CVE Vulnerability Severity Classification\nwith Explainable AI (LIME, SHAP & Neural Attention)"
     p2.font.name = "Segoe UI"
-    p2.font.size = Pt(22)
+    p2.font.size = Pt(20)
     p2.font.color.rgb = RGBColor(186, 230, 253)
-    p2.space_before = Pt(8)
+    p2.space_before = Pt(6)
 
-    meta = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.9), Inches(4.55), Inches(11.4), Inches(2.0))
-    meta.fill.solid()
-    meta.fill.fore_color.rgb = NAVY_MID
-    meta.line.color.rgb = RGBColor(51, 65, 85)
-    mtf = meta.text_frame
-    mtf.word_wrap = True
-    mtf.margin_left = Inches(0.3)
-    mtf.margin_top = Inches(0.22)
-    for idx_l, line in enumerate([
-        "Team Members:  Akhtaruzzaman Anik  &  Al-Javin",
-        "Department of Computer Science and Engineering  |  Course: CSE432 (Natural Language Processing)",
-        "Dataset:  NIST National Vulnerability Database (2025 CVSS v3.x Corpus — 11,720 Unique CVEs)",
-        "GitHub Repository:  https://github.com/akhtaruzzamananik/NLP-Project",
-    ]):
-        mp = mtf.paragraphs[0] if idx_l == 0 else mtf.add_paragraph()
-        mp.text = line
-        mp.font.name = "Segoe UI"
-        mp.font.size = Pt(13.5 if idx_l == 0 else 12)
-        mp.font.bold = (idx_l == 0)
-        mp.font.color.rgb = WHITE if idx_l == 0 else RGBColor(203, 213, 225)
+    # Subtle divider line above 2-column metadata panel
+    div = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.80), Inches(3.92), Inches(11.90), Inches(0.03))
+    div.fill.solid()
+    div.fill.fore_color.rgb = RGBColor(51, 65, 85)
+    div.line.fill.background()
+
+    # Left Bottom Panel: Group Members (5)
+    left_panel = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.80), Inches(4.15), Inches(5.85), Inches(2.88))
+    left_panel.fill.solid()
+    left_panel.fill.fore_color.rgb = NAVY_MID
+    left_panel.line.color.rgb = RGBColor(51, 65, 85)
+    left_panel.line.width = Pt(1.0)
+
+    left_stripe = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.80), Inches(4.15), Inches(5.85), Inches(0.07))
+    left_stripe.fill.solid()
+    left_stripe.fill.fore_color.rgb = CYAN_ACCENT
+    left_stripe.line.fill.background()
+
+    lh_tb = s1.shapes.add_textbox(Inches(1.02), Inches(4.32), Inches(5.40), Inches(0.32))
+    lh_tf = lh_tb.text_frame
+    lh_tf.margin_left = lh_tf.margin_top = lh_tf.margin_right = lh_tf.margin_bottom = 0
+    lhp = lh_tf.paragraphs[0]
+    lhp.text = f"GROUP MEMBERS ({len(TEAM_MEMBERS)})"
+    lhp.font.name = "Segoe UI"
+    lhp.font.size = Pt(10.5)
+    lhp.font.bold = True
+    lhp.font.color.rgb = CYAN_ACCENT
+
+    names_tb = s1.shapes.add_textbox(Inches(1.02), Inches(4.70), Inches(3.55), Inches(2.22))
+    names_tf = names_tb.text_frame
+    names_tf.word_wrap = False
+    names_tf.margin_left = names_tf.margin_top = names_tf.margin_right = names_tf.margin_bottom = 0
+
+    ids_tb = s1.shapes.add_textbox(Inches(4.62), Inches(4.70), Inches(1.80), Inches(2.22))
+    ids_tf = ids_tb.text_frame
+    ids_tf.word_wrap = False
+    ids_tf.margin_left = ids_tf.margin_top = ids_tf.margin_right = ids_tf.margin_bottom = 0
+
+    for idx_m, member in enumerate(TEAM_MEMBERS):
+        np_p = names_tf.paragraphs[0] if idx_m == 0 else names_tf.add_paragraph()
+        np_p.text = f"{idx_m + 1}.  {member['name']}"
+        np_p.font.name = "Segoe UI"
+        np_p.font.size = Pt(12.2)
+        np_p.font.bold = True
+        np_p.font.color.rgb = WHITE
+        np_p.space_after = Pt(7)
+
+        ip_p = ids_tf.paragraphs[0] if idx_m == 0 else ids_tf.add_paragraph()
+        ip_p.text = f"({member['student_id']})"
+        ip_p.font.name = "Segoe UI"
+        ip_p.font.size = Pt(12.2)
+        ip_p.font.color.rgb = RGBColor(125, 211, 252)
+        ip_p.alignment = PP_ALIGN.RIGHT
+        ip_p.space_after = Pt(7)
+
+    # Right Bottom Panel: Supervision & Project Metadata
+    right_panel = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(6.85), Inches(4.15), Inches(5.85), Inches(2.88))
+    right_panel.fill.solid()
+    right_panel.fill.fore_color.rgb = NAVY_MID
+    right_panel.line.color.rgb = RGBColor(51, 65, 85)
+    right_panel.line.width = Pt(1.0)
+
+    right_stripe = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.85), Inches(4.15), Inches(5.85), Inches(0.07))
+    right_stripe.fill.solid()
+    right_stripe.fill.fore_color.rgb = CYAN_ACCENT
+    right_stripe.line.fill.background()
+
+    rtb = s1.shapes.add_textbox(Inches(7.07), Inches(4.32), Inches(5.42), Inches(2.58))
+    rtf = rtb.text_frame
+    rtf.word_wrap = True
+    rtf.margin_left = rtf.margin_top = rtf.margin_right = rtf.margin_bottom = 0
+
+    rp_lbl = rtf.paragraphs[0]
+    rp_lbl.text = "SUPERVISED BY"
+    rp_lbl.font.name = "Segoe UI"
+    rp_lbl.font.size = Pt(10.5)
+    rp_lbl.font.bold = True
+    rp_lbl.font.color.rgb = CYAN_ACCENT
+    rp_lbl.space_after = Pt(3)
+
+    rp_name = rtf.add_paragraph()
+    rp_name.text = INSTRUCTOR_NAME
+    rp_name.font.name = "Segoe UI"
+    rp_name.font.size = Pt(15)
+    rp_name.font.bold = True
+    rp_name.font.color.rgb = WHITE
+    rp_name.space_after = Pt(2)
+
+    rp_desig = rtf.add_paragraph()
+    rp_desig.text = INSTRUCTOR_DESIGNATION
+    rp_desig.font.name = "Segoe UI"
+    rp_desig.font.size = Pt(11.5)
+    rp_desig.font.color.rgb = RGBColor(203, 213, 225)
+    rp_desig.space_after = Pt(12)
+
+    meta_items = [
+        ("Semester:  ", SEMESTER_LABEL),
+        ("Dataset:  ", f"NIST NVD 2025 ({fe['final_unique_rows']:,} Unique CVEs)"),
+        ("GitHub:  ", "akhtaruzzamananik/NLP-Project"),
+    ]
+    for k_txt, v_txt in meta_items:
+        mp = rtf.add_paragraph()
         mp.space_after = Pt(6)
+        r_k = mp.add_run()
+        r_k.text = k_txt
+        r_k.font.name = "Segoe UI"
+        r_k.font.size = Pt(11.8)
+        r_k.font.bold = True
+        r_k.font.color.rgb = RGBColor(125, 211, 252)
+
+        r_v = mp.add_run()
+        r_v.text = v_txt
+        r_v.font.name = "Segoe UI"
+        r_v.font.size = Pt(11.8)
+        r_v.font.color.rgb = WHITE
 
     # -----------------------------------------------------------------------
     # SLIDE 2: PROBLEM STATEMENT & MOTIVATION
@@ -576,16 +705,31 @@ def main() -> None:
     # SLIDE 16: END-TO-END STREAMLIT APPLICATION
     # -----------------------------------------------------------------------
     s16 = prs.slides.add_slide(blank)
-    add_header(s16, "10. End-to-End Application — VulnGuard NLP (Streamlit)", "Production-Ready Interactive SOC Triage & Real-Time XAI Web Platform", 16)
-    add_picture_fit(s16, SCREENSHOTS_DIR / "app_tab1_analyzer.png", 0.42, 1.30, 6.22, 4.75)
-    add_picture_fit(s16, SCREENSHOTS_DIR / "app_tab2_batch.png", 6.72, 1.30, 6.20, 4.75)
+    add_header(
+        s16,
+        "10. End-to-End Application — VulnGuard NLP (Streamlit)",
+        "BreastWise-Inspired Fluent SOC Workbench — 5 Interactive Views, Light/Dark Mode & Live XAI",
+        16,
+    )
+    overview_img = SCREENSHOTS_DIR / "app_01_overview.png"
+    analyzer_img = SCREENSHOTS_DIR / "app_tab1_analyzer.png"
+    batch_img = SCREENSHOTS_DIR / "app_tab2_batch.png"
+    if overview_img.exists():
+        left_shot = overview_img
+        right_shot = analyzer_img if analyzer_img.exists() else batch_img
+    else:
+        left_shot = analyzer_img
+        right_shot = batch_img
+
+    add_picture_fit(s16, left_shot, 0.42, 1.28, 6.22, 4.66)
+    add_picture_fit(s16, right_shot, 6.72, 1.28, 6.20, 4.66)
     add_card(
-        s16, 0.55, 6.12, 12.23, 0.92, "Application Capabilities (app.py — 4 Interactive Views)",
+        s16, 0.55, 6.02, 12.23, 1.03, "Application Highlights (app.py — BreastWise-Inspired Fluent UI, 5 Interactive Pages)",
         [
-            "7 selectable live models (~51 ms/CVE latency) · Real-time token attribution, BiLSTM/BERT attention & on-demand LIME · Bulk CSV triage & prioritized export · Interactive Plotly benchmark & XAI explorer.",
+            "Light/Dark theme toggle, custom SVG icons & Bento Hero dashboard · 7 live selectable models (~51 ms/CVE) with real-time token attribution, BiLSTM/BERT attention & on-demand LIME · Bulk CSV triage & prioritized export · Interactive Plotly benchmark & XAI explorer.",
         ],
         accent=CYAN_ACCENT,
-        font_sz=10.6,
+        font_sz=10.2,
     )
 
     # -----------------------------------------------------------------------
@@ -594,17 +738,17 @@ def main() -> None:
     s17 = prs.slides.add_slide(blank)
     add_header(s17, "11. Error Analysis, Discussion & Future Work", "Key Scientific Findings, Practical SOC Trade-Offs & Next-Generation Extensions", 17)
     add_card(
-        s17, 0.55, 1.38, 6.0, 3.75, "Key Findings & Error Analysis",
+        s17, 0.55, 1.35, 6.0, 3.72, "Key Findings & Error Analysis",
         [
             f"84.93% of all errors ({err['adjacent_tier_errors']}/{err['total_errors']}) fall between ADJACENT tiers (e.g., CVSS 6.8 MEDIUM vs. 7.1 HIGH) — only ~4% of CVEs miss by >1 tier.",
             "Domain-engineered RF/LR + 20 Security Cues (0.669 Macro-F1, <0.1 ms/sample) outperformed general-domain BERT on 8.2k samples & CPU constraints — proving domain inductive bias matters.",
             "Hybrid 5-family ensemble delivered peak ROC-AUC (0.9029) and peak minority LOW F1 (0.5397).",
         ],
         accent=ORANGE_ACC,
-        font_sz=11.4,
+        font_sz=11.3,
     )
     add_card(
-        s17, 6.78, 1.38, 6.0, 3.75, "Future Research Roadmap",
+        s17, 6.78, 1.35, 6.0, 3.72, "Future Research Roadmap",
         [
             "Domain-Pretrained Transformers: Fine-tune SecBERT / CySecBERT on GPU across multi-year NVD records (2018–2026).",
             "Multi-Output CVSS v4.0 Vector Prediction: Predict Attack Vector, Complexity, Privileges & CIA Impact jointly.",
@@ -612,29 +756,57 @@ def main() -> None:
             "Live SOC Integration: Connect Streamlit app directly to NIST NVD REST API v2.0 for real-time zero-day feeds.",
         ],
         accent=CYAN_ACCENT,
-        font_sz=11.4,
+        font_sz=11.3,
     )
-    banner = s17.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.55), Inches(5.35), Inches(12.23), Inches(1.55))
+    banner = s17.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.55), Inches(5.22), Inches(12.23), Inches(1.80))
     banner.fill.solid()
     banner.fill.fore_color.rgb = NAVY_DARK
     banner.line.color.rgb = CYAN_ACCENT
     banner.line.width = Pt(1.5)
     btf = banner.text_frame
     btf.word_wrap = True
+    btf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    btf.margin_left = Inches(0.30)
+    btf.margin_right = Inches(0.30)
+    btf.margin_top = Inches(0.10)
+    btf.margin_bottom = Inches(0.10)
+
     bp1 = btf.paragraphs[0]
     bp1.text = "Thank You!  —  Questions & Live Demo"
     bp1.font.name = "Segoe UI"
-    bp1.font.size = Pt(24)
+    bp1.font.size = Pt(22)
     bp1.font.bold = True
     bp1.font.color.rgb = WHITE
     bp1.alignment = PP_ALIGN.CENTER
+
+    row1_members = "  ·  ".join(f"{m['name']} ({m['student_id']})" for m in TEAM_MEMBERS[:3])
+    row2_members = "  ·  ".join(f"{m['name']} ({m['student_id']})" for m in TEAM_MEMBERS[3:])
+
     bp2 = btf.add_paragraph()
-    bp2.text = "Akhtaruzzaman Anik  &  Al-Javin   |   https://github.com/akhtaruzzamananik/NLP-Project"
+    bp2.text = row1_members
     bp2.font.name = "Segoe UI"
-    bp2.font.size = Pt(13)
+    bp2.font.size = Pt(11.2)
+    bp2.font.bold = True
     bp2.font.color.rgb = RGBColor(186, 230, 253)
     bp2.alignment = PP_ALIGN.CENTER
-    bp2.space_before = Pt(6)
+    bp2.space_before = Pt(5)
+
+    bp3 = btf.add_paragraph()
+    bp3.text = row2_members
+    bp3.font.name = "Segoe UI"
+    bp3.font.size = Pt(11.2)
+    bp3.font.bold = True
+    bp3.font.color.rgb = RGBColor(186, 230, 253)
+    bp3.alignment = PP_ALIGN.CENTER
+    bp3.space_before = Pt(2)
+
+    bp4 = btf.add_paragraph()
+    bp4.text = f"Supervised by {INSTRUCTOR_NAME} ({INSTRUCTOR_DESIGNATION})   |   {REPO_URL}"
+    bp4.font.name = "Segoe UI"
+    bp4.font.size = Pt(10.8)
+    bp4.font.color.rgb = RGBColor(226, 232, 240)
+    bp4.alignment = PP_ALIGN.CENTER
+    bp4.space_before = Pt(5)
 
     out_pptx = PRESENTATION_DIR / "CSE432_NLP_Presentation.pptx"
     prs.save(str(out_pptx))

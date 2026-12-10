@@ -26,10 +26,22 @@ def build_notebook() -> None:
         new_markdown_cell(
             """# VulnGuard NLP: Automated Multi-Class CVE Vulnerability Severity Classification with Explainable AI
 
-**Course:** CSE432 — Natural Language Processing (Department of Computer Science and Engineering)  
-**Team Members:** Akhtaruzzaman Anik & Al-Javin  
+**University:** Daffodil International University (DIU)  
+**Department:** Department of Computer Science and Engineering  
+**Course:** CSE432 — Natural Language Processing (Fall 2026)  
+**Course Teacher / Supervisor:** Ms. Samia Nawshin, Assistant Professor, Dept. of CSE, DIU  
 **Repository:** [https://github.com/akhtaruzzamananik/NLP-Project](https://github.com/akhtaruzzamananik/NLP-Project)  
 **Dataset Source:** [NIST NVD CVE & CWE Corpus (1999–2025) on Hugging Face](https://huggingface.co/datasets/stasvinokur/cve-and-cwe-dataset-1999-2025)
+
+### Group Members
+
+| # | Name | Student ID | Core Role |
+|---:|---|---|---|
+| 1 | **Akhtaruzzaman Anik** | `232-15-252` | Architecture, EDA, Modeling, Tuning & App Engineering |
+| 2 | **Al-Javin Nishu** | `232-15-226` | Dataset Pipeline, Feature Engineering, Deep Learning & XAI |
+| 3 | **Rayan Ahmed** | `232-15-847` | Explainability (LIME/SHAP/Attention) & Error Auditing |
+| 4 | **Alzubair Ahmed** | `232-15-591` | Hyperparameter Optimization & Benchmark Verification |
+| 5 | **Nafis Sadiq** | `232-15-895` | Technical Documentation, Visualization & Presentation |
 
 ---
 
@@ -241,8 +253,11 @@ for txt, p in zip(sample_advisories, live_probs):
     })
 display(pd.DataFrame(demo_out))
 
-print("\\nLive VulnGuard NLP Streamlit Application Preview (run locally with: streamlit run app.py):")
-display(Image(filename=str(SCREENSHOTS_DIR / "app_tab1_analyzer.png"), width=880))"""
+preview_img = SCREENSHOTS_DIR / "app_01_overview.png"
+if not preview_img.exists():
+    preview_img = SCREENSHOTS_DIR / "app_tab1_analyzer.png"
+print(f"\\nLive VulnGuard NLP Streamlit Application Preview ({preview_img.name} — run locally with: streamlit run app.py):")
+display(Image(filename=str(preview_img), width=880))"""
         ),
     ]
 
