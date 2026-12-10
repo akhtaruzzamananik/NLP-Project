@@ -1576,11 +1576,11 @@ def build_report() -> None:
             ["1", "Linear Models", "Logistic Regression", "Multinomial L2-regularized softmax classifier on TF-IDF + scaled 20 Domain Features."],
             ["2", "Linear Models", "Calibrated Linear SVM", "Max-margin LinearSVC wrapped in 3-fold Platt sigmoid calibration (CalibratedClassifierCV) for calibrated class probabilities."],
             ["3", "Probabilistic / Bayesian", "Multinomial Naive Bayes", "Generative multinomial likelihood over BoW unigrams with Laplace smoothing (α = 1.0)."],
-            ["4", "Probabilistic / Bayesian", "Complement Naive Bayes", "Skew-corrected Naive Bayes estimating decision weights from complement-class TF-IDF statistics."],
+            ["4", "Probabilistic / Bayesian", "Complement Naive Bayes", "Skew-corrected Naive Bayes estimating decision weights from complement-class TF-IDF statistics [21]."],
             ["5", "Tree-Based Models", "Decision Tree", "CART classifier (max_depth = 25, min_samples_leaf = 4) providing an interpretable non-linear single-tree baseline."],
-            ["6", "Ensemble / Boosting", "Random Forest", "Bagged ensemble of 200–300 randomized CART trees reducing high-dimensional sparse text variance."],
+            ["6", "Ensemble / Boosting", "Random Forest", "Bagged ensemble of 200–300 randomized CART trees [22] reducing high-dimensional sparse text variance."],
             ["7", "Ensemble / Boosting", "LightGBM", "Leaf-wise histogram Gradient Boosted Decision Trees [11] over Top-2.5k/3k named TF-IDF terms + 20 raw Domain Features."],
-            ["8", "CNN for Text (DL)", "TextCNN (1D-CNN)", "PyTorch Kim-2014 [8] network: Word2Vec-initialized 100-d embeddings → parallel Conv1D (k = 3,4,5; tuned k = 1,2,3,4) → Global Max Pool → LayerNorm → Dropout → Linear (696k params)."],
+            ["8", "CNN for Text (DL)", "TextCNN (1D-CNN)", "PyTorch [24] Kim-2014 [8] network: Word2Vec-initialized 100-d embeddings → parallel Conv1D (k = 3,4,5; tuned k = 1,2,3,4) → Global Max Pool → LayerNorm → Dropout → Linear (696k params)."],
             ["9", "RNN / LSTM (DL)", "BiLSTM-Attention", "PyTorch 2-layer Bidirectional LSTM (hidden = 96×2) initialized with CVE Word2Vec + masked Additive Self-Attention [9] exposing token weights (973k params)."],
             ["10", "Transformer (BERT)", "Fine-Tuned BERT (MiniLM-L6)", "6-layer, 12-head BertForSequenceClassification (all-MiniLM-L6-v2, 22.7M params; top 4 layers + pooler + head fine-tuned with differential AdamW LR &amp; length-bucketed batching)."],
             ["+", "Meta-Ensemble", "Hybrid Soft-Voting Ensemble", "Validation-weighted probability fusion across 5 diverse families: 0.35 Tuned LightGBM + 0.25 Tuned LR + 0.15 Calibrated SVM + 0.15 Tuned TextCNN + 0.10 Fine-Tuned BERT."],
@@ -1619,7 +1619,7 @@ def build_report() -> None:
         "<b>four distinct architectures spanning Linear, Bagging Ensemble, Gradient Boosting, and "
         "Deep Learning families</b> using four distinct optimization strategies: <b>GridSearchCV "
         "(5-Fold CV)</b>, <b>RandomizedSearchCV (3-Fold CV)</b>, <b>Optuna Bayesian TPE "
-        "Optimization (25 trials)</b>, and <b>Structured Neural Architecture Search (6 configs)</b>. "
+        "Optimization (25 trials)</b> [23], and <b>Structured Neural Architecture Search (6 configs)</b>. "
         "All searches maximized Macro-F1 strictly on training/validation folds prior to single-pass "
         "held-out test evaluation (Table 10, Figures 12–13)."
     )
@@ -1951,7 +1951,7 @@ def build_report() -> None:
     )
     rb.subsection_heading("14.1", "Future Research & Engineering Directions")
     for b in [
-        "<b>Domain-Pretrained Security Transformers:</b> Fine-tune cybersecurity-pretrained encoders (<i>SecBERT</i>, <i>CySecBERT</i>, or <i>SecureBERT</i>) with GPU acceleration across all 204,651 multi-year CVSS v3 records.",
+        "<b>Domain-Pretrained Security Transformers:</b> Fine-tune cybersecurity-pretrained encoders (<i>SecBERT</i>, <i>CySecBERT</i>, or <i>SecureBERT</i> [25]) with GPU acceleration across all 204,651 multi-year CVSS v3 records.",
         "<b>Multi-Output CVSS v4.0 Vector Prediction:</b> Extend 4-class qualitative classification to joint multi-task prediction of individual CVSS v4.0 base metrics (Attack Vector, Attack Complexity, Privileges Required, Confidentiality/Integrity/Availability Impact) for deterministic numeric score synthesis.",
         "<b>CNA-Debiased Adversarial Training:</b> Mask or regularize explicit CNA qualitative adjectives during training to guarantee strict generalization on unformatted zero-day vendor reports and GitHub Security Advisories (GHSAs).",
         "<b>Live NVD REST API v2.0 &amp; CISA KEV Integration:</b> Connect the Streamlit SOC workbench directly to NIST's live NVD API v2.0 feed and CISA's Known Exploited Vulnerabilities catalog for automated real-time vulnerability alerting.",
@@ -1959,33 +1959,74 @@ def build_report() -> None:
         rb.bullet(b)
 
     # =======================================================================
-    # REFERENCES (Unnumbered top-level section with DIU rule, matching ref_p25)
+    # REFERENCES (Exact LaTeX IEEEtran Bibliography Style — Dedicated Page,
+    # right-aligned [1]–[25] labels, justified 10pt Times-Roman, curly quotes)
     # =======================================================================
-    rb.unnumbered_heading("References", register_toc=True)
-    refs = [
-        '[1] National Institute of Standards and Technology (NIST), "National Vulnerability Database (NVD)," U.S. Department of Commerce, 2025. [Online]. Available: https://nvd.nist.gov/',
-        '[2] FIRST.org, "Common Vulnerability Scoring System v3.1: Specification Document," Forum of Incident Response and Security Teams, 2019. [Online]. Available: https://www.first.org/cvss/v3.1/specification-document',
-        '[3] M. Bozorgi, L. K. Saul, S. Savage, and G. M. Voelker, "Beyond heuristics: Learning to classify vulnerabilities and predict exploits," in <i>Proc. 16th ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)</i>, 2010, pp. 105–114.',
-        '[4] G. Spanos, L. Angelis, and D. Toloudis, "Assessment of vulnerability severity using text mining," in <i>Proc. 21st Pan-Hellenic Conf. Informatics (PCI)</i>, 2017, pp. 1–6.',
-        '[5] S. E. Sahin and A. Tosun, "A conceptual replication on predicting the severity of software vulnerabilities," in <i>Proc. Evaluation and Assessment on Software Engineering (EASE)</i>, 2019, pp. 244–250.',
-        '[6] Z. Han, X. Li, Z. Xing, H. Liu, and Z. Feng, "Learning to predict severity of software vulnerability using only vulnerability description," in <i>Proc. IEEE Int. Conf. Software Maintenance and Evolution (ICSME)</i>, 2017, pp. 125–136.',
-        '[7] T. Mikolov, I. Sutskever, K. Chen, G. S. Corrado, and J. Dean, "Distributed representations of words and phrases and their compositionality," in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 26, 2013, pp. 3111–3119.',
-        '[8] Y. Kim, "Convolutional neural networks for sentence classification," in <i>Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)</i>, 2014, pp. 1746–1751.',
-        '[9] D. Bahdanau, K. Cho, and Y. Bengio, "Neural machine translation by jointly learning to align and translate," in <i>Proc. Int. Conf. Learning Representations (ICLR)</i>, 2015.',
-        '[10] Z. Yang, D. Yang, C. Dyer, X. He, A. Smola, and E. Hovy, "Hierarchical attention networks for document classification," in <i>Proc. NAACL-HLT</i>, 2016, pp. 1480–1489.',
-        '[11] G. Ke et al., "LightGBM: A highly efficient gradient boosting decision tree," in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 30, 2017, pp. 3146–3154.',
-        '[12] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, "BERT: Pre-training of deep bidirectional transformers for language understanding," in <i>Proc. NAACL-HLT</i>, 2019, pp. 4171–4186.',
-        '[13] W. Wang, F. Wei, L. Dong, H. Bao, N. Yang, and M. Zhou, "MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers," in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 33, 2020, pp. 5776–5788.',
-        '[14] P. Kuehn, M. Bayer, M. Wendelborn, and C. Reuter, "OVANA: An approach to analyze and improve the information quality of vulnerability databases," in <i>Proc. 16th Int. Conf. Availability, Reliability and Security (ARES)</i>, 2021, pp. 1–11.',
-        '[15] M. R. Shahid and H. Debar, "CVSS-BERT: Explainable natural language processing to determine the severity of a computer security vulnerability from its description," in <i>Proc. 20th IEEE ICMLA</i>, 2021, pp. 1600–1607.',
-        '[16] N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, "SMOTE: Synthetic minority over-sampling technique," <i>Journal of Artificial Intelligence Research (JAIR)</i>, vol. 16, pp. 321–357, 2002.',
-        '[17] M. T. Ribeiro, S. Singh, and C. Guestrin, "\'Why should I trust you?\': Explaining the predictions of any classifier," in <i>Proc. 22nd ACM SIGKDD</i>, 2016, pp. 1135–1144.',
-        '[18] S. M. Lundberg and S.-I. Lee, "A unified approach to interpreting model predictions," in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 30, 2017, pp. 4765–4774.',
-        '[19] S. M. Lundberg et al., "From local explanations to global understanding with explainable AI for trees," <i>Nature Machine Intelligence</i>, vol. 2, no. 1, pp. 56–67, 2020.',
-        '[20] S. Vinokur, "CVE and CWE Dataset (1999–2025)," Hugging Face Datasets, 2025. [Online]. Available: https://huggingface.co/datasets/stasvinokur/cve-and-cwe-dataset-1999-2025',
+    rb.story.append(PageBreak())
+    rb.unnumbered_heading("References", register_toc=True, top_of_page=True)
+
+    ref_num_style = ParagraphStyle(
+        "RefNumIEEE",
+        fontName="Times-Roman",
+        fontSize=9.8,
+        leading=13.8,
+        textColor=BODY_BLACK,
+        alignment=TA_RIGHT,
+    )
+    ref_txt_style = ParagraphStyle(
+        "RefTxtIEEE",
+        fontName="Times-Roman",
+        fontSize=9.8,
+        leading=13.8,
+        textColor=BODY_BLACK,
+        alignment=TA_JUSTIFY,
+    )
+
+    ieee_refs = [
+        "National Institute of Standards and Technology (NIST), \u201cNational Vulnerability Database (NVD),\u201d U.S. Department of Commerce, Gaithersburg, MD, USA, 2025. [Online]. Available: https://nvd.nist.gov/",
+        "FIRST.org, \u201cCommon Vulnerability Scoring System v3.1: Specification Document,\u201d Forum of Incident Response and Security Teams, Cary, NC, USA, Jun. 2019. [Online]. Available:<br/>https://www.first.org/cvss/v3.1/specification-document",
+        "M. Bozorgi, L. K. Saul, S. Savage, and G. M. Voelker, \u201cBeyond heuristics: Learning to classify vulnerabilities and predict exploits,\u201d in <i>Proc. 16th ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)</i>, Washington, DC, USA, Jul. 2010, pp. 105\u2013114.",
+        "G. Spanos, L. Angelis, and D. Toloudis, \u201cAssessment of vulnerability severity using text mining,\u201d in <i>Proc. 21st Pan-Hellenic Conf. Informatics (PCI)</i>, Larissa, Greece, Sep. 2017, pp. 1\u20136.",
+        "S. E. Sahin and A. Tosun, \u201cA conceptual replication on predicting the severity of software vulnerabilities,\u201d in <i>Proc. Evaluation and Assessment on Software Engineering (EASE)</i>, Copenhagen, Denmark, Apr. 2019, pp. 244\u2013250.",
+        "Z. Han, X. Li, Z. Xing, H. Liu, and Z. Feng, \u201cLearning to predict severity of software vulnerability using only vulnerability description,\u201d in <i>Proc. IEEE Int. Conf. Software Maintenance and Evolution (ICSME)</i>, Shanghai, China, Sep. 2017, pp. 125\u2013136.",
+        "T. Mikolov, I. Sutskever, K. Chen, G. S. Corrado, and J. Dean, \u201cDistributed representations of words and phrases and their compositionality,\u201d in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 26, Lake Tahoe, NV, USA, Dec. 2013, pp. 3111\u20133119.",
+        "Y. Kim, \u201cConvolutional neural networks for sentence classification,\u201d in <i>Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)</i>, Doha, Qatar, Oct. 2014, pp. 1746\u20131751.",
+        "D. Bahdanau, K. Cho, and Y. Bengio, \u201cNeural machine translation by jointly learning to align and translate,\u201d in <i>Proc. 3rd Int. Conf. Learning Representations (ICLR)</i>, San Diego, CA, USA, May 2015, pp. 1\u201315.",
+        "Z. Yang, D. Yang, C. Dyer, X. He, A. Smola, and E. Hovy, \u201cHierarchical attention networks for document classification,\u201d in <i>Proc. Conf. North American Chapter of the Association for Computational Linguistics (NAACL-HLT)</i>, San Diego, CA, USA, Jun. 2016, pp. 1480\u20131489.",
+        "G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu, \u201cLightGBM: A highly efficient gradient boosting decision tree,\u201d in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 30, Long Beach, CA, USA, Dec. 2017, pp. 3146\u20133154.",
+        "J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, \u201cBERT: Pre-training of deep bidirectional transformers for language understanding,\u201d in <i>Proc. Conf. North American Chapter of the Association for Computational Linguistics (NAACL-HLT)</i>, Minneapolis, MN, USA, Jun. 2019, pp. 4171\u20134186.",
+        "W. Wang, F. Wei, L. Dong, H. Bao, N. Yang, and M. Zhou, \u201cMiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers,\u201d in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 33, Virtual, Dec. 2020, pp. 5776\u20135788.",
+        "P. Kuehn, M. Bayer, M. Wendelborn, and C. Reuter, \u201cOVANA: An approach to analyze and improve the information quality of vulnerability databases,\u201d in <i>Proc. 16th Int. Conf. Availability, Reliability and Security (ARES)</i>, Vienna, Austria, Aug. 2021, pp. 1\u201311.",
+        "M. R. Shahid and H. Debar, \u201cCVSS-BERT: Explainable natural language processing to determine the severity of a computer security vulnerability from its description,\u201d in <i>Proc. 20th IEEE Int. Conf. Machine Learning and Applications (ICMLA)</i>, Pasadena, CA, USA, Dec. 2021, pp. 1600\u20131607.",
+        "N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer, \u201cSMOTE: Synthetic minority over-sampling technique,\u201d <i>Journal of Artificial Intelligence Research</i>, vol. 16, pp. 321\u2013357, Jun. 2002.",
+        "M. T. Ribeiro, S. Singh, and C. Guestrin, \u201c\u2018Why should I trust you?\u2019: Explaining the predictions of any classifier,\u201d in <i>Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)</i>, San Francisco, CA, USA, Aug. 2016, pp. 1135\u20131144.",
+        "S. M. Lundberg and S.-I. Lee, \u201cA unified approach to interpreting model predictions,\u201d in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 30, Long Beach, CA, USA, Dec. 2017, pp. 4765\u20134774.",
+        "S. M. Lundberg, G. Erion, H. Chen, A. DeGrave, J. M. Prutkin, B. Nair, R. Katz, J. Himmelfarb, N. Bansal, and S.-I. Lee, \u201cFrom local explanations to global understanding with explainable AI for trees,\u201d <i>Nature Machine Intelligence</i>, vol. 2, no. 1, pp. 56\u201367, Jan. 2020.",
+        "S. Vinokur, \u201cCVE and CWE Dataset (1999\u20132025),\u201d Hugging Face Datasets, 2025. [Online]. Available:<br/>https://huggingface.co/datasets/stasvinokur/cve-and-cwe-dataset-1999-2025",
+        "J. D. M. Rennie, L. Shih, J. Teevan, and D. R. Karger, \u201cTackling the poor assumptions of naive Bayes text classifiers,\u201d in <i>Proc. 20th Int. Conf. Machine Learning (ICML)</i>, Washington, DC, USA, Aug. 2003, pp. 616\u2013623.",
+        "L. Breiman, \u201cRandom forests,\u201d <i>Machine Learning</i>, vol. 45, no. 1, pp. 5\u201332, Oct. 2001.",
+        "T. Akiba, S. Sano, T. Yanase, T. Ohta, and M. Koyama, \u201cOptuna: A next-generation hyperparameter optimization framework,\u201d in <i>Proc. 25th ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining (KDD)</i>, Anchorage, AK, USA, Aug. 2019, pp. 2623\u20132631.",
+        "A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan, T. Killeen, Z. Lin, N. Gimelshein, L. Antiga, A. Desmaison, A. K\u00f6pf, E. Yang, Z. DeVito, M. Raison, A. Tejani, S. Chilamkurthy, B. Steiner, L. Fang, J. Bai, and S. Chintala, \u201cPyTorch: An imperative style, high-performance deep learning library,\u201d in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 32, Vancouver, BC, Canada, Dec. 2019, pp. 8024\u20138035.",
+        "E. Aghaei, X. Niu, W. Shadid, and E. Al-Shaer, \u201cSecureBERT: A domain-specific language model for cybersecurity,\u201d in <i>Proc. 18th EAI Int. Conf. Security and Privacy in Communication Networks (SecureComm)</i>, Virtual, Oct. 2022, pp. 39\u201356.",
     ]
-    for r in refs:
-        rb.story.append(Paragraph(r, styles["ref"]))
+
+    ref_label_w = 0.36 * inch
+    ref_body_w = CONTENT_W - ref_label_w
+    for idx_r, ref_body in enumerate(ieee_refs, start=1):
+        row_tbl = Table(
+            [[Paragraph(f"[{idx_r}]", ref_num_style), Paragraph(ref_body, ref_txt_style)]],
+            colWidths=[ref_label_w, ref_body_w],
+        )
+        row_tbl.setStyle(TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (0, 0), 0),
+            ("RIGHTPADDING", (0, 0), (0, 0), 7),
+            ("LEFTPADDING", (1, 0), (1, 0), 2),
+            ("RIGHTPADDING", (1, 0), (1, 0), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 7.5),
+        ]))
+        rb.story.append(row_tbl)
 
     # =======================================================================
     # APPENDIX (Unnumbered top-level section with DIU rule, matching ref_p29)
