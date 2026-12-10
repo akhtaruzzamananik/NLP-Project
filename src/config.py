@@ -71,11 +71,20 @@ TRANSFORMER_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 # Team & Project Metadata
 PROJECT_TITLE = "VulnGuard NLP: Automated Multi-Class CVE Vulnerability Severity Classification with Explainable AI"
+UNIVERSITY_NAME = "Daffodil International University"
+DEPARTMENT_NAME = "Department of Computer Science and Engineering"
 COURSE_CODE = "CSE432: Natural Language Processing"
+SEMESTER_LABEL = "Fall 2026"
+INSTRUCTOR_NAME = "Ms. Samia Nawshin"
+INSTRUCTOR_DESIGNATION = "Assistant Professor, Dept. of CSE, DIU"
+DIU_LOGO_PATH = PROJECT_ROOT / "assets" / "diu_logo.png"
 REPO_URL = "https://github.com/akhtaruzzamananik/NLP-Project"
 TEAM_MEMBERS = [
-    {"name": "Akhtaruzzaman Anik", "email": "akhtaruzzamananik31@gmail.com", "github": "akhtaruzzamananik"},
-    {"name": "Al-Javin", "email": "aljavin2002@gmail.com", "github": "aljavin"},
+    {"initials": "AA", "name": "Akhtaruzzaman Anik", "student_id": "232-15-252", "email": "akhtaruzzamananik31@gmail.com", "github": "akhtaruzzamananik", "role": "Architecture, EDA, Modeling, Tuning & App Engineering"},
+    {"initials": "AN", "name": "Al-Javin Nishu", "student_id": "232-15-226", "email": "aljavin2002@gmail.com", "github": "aljavin", "role": "Dataset Pipeline, Feature Engineering, Deep Learning & XAI"},
+    {"initials": "RA", "name": "Rayan Ahmed", "student_id": "232-15-847", "email": "", "github": "", "role": "Explainability (LIME/SHAP/Attention) & Error Auditing"},
+    {"initials": "ZA", "name": "Alzubair Ahmed", "student_id": "232-15-591", "email": "", "github": "", "role": "Hyperparameter Optimization & Benchmark Verification"},
+    {"initials": "NS", "name": "Nafis Sadiq", "student_id": "232-15-895", "email": "", "github": "", "role": "Technical Documentation, Visualization & Presentation"},
 ]
 
 
