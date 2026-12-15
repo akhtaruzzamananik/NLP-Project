@@ -24,7 +24,9 @@ from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.pdfmetrics import registerFontFamily, stringWidth
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     BaseDocTemplate,
     Flowable,
@@ -264,9 +266,29 @@ def _draw_footer(canvas, doc) -> None:
     canvas.restoreState()
 
 
+def _register_topsheet_fonts() -> tuple[str, str]:
+    """Register exact Windows Calibri TrueType fonts matching the DIU DOCX top sheet."""
+    cal_reg = Path(r"C:\Windows\Fonts\calibri.ttf")
+    cal_bold = Path(r"C:\Windows\Fonts\calibrib.ttf")
+    if cal_reg.exists() and cal_bold.exists():
+        if "Calibri" not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont("Calibri", str(cal_reg)))
+            pdfmetrics.registerFont(TTFont("Calibri-Bold", str(cal_bold)))
+            registerFontFamily("Calibri", normal="Calibri", bold="Calibri-Bold")
+        return "Calibri", "Calibri-Bold"
+    return "Helvetica", "Helvetica-Bold"
+
+
 def on_cover_page(canvas, doc) -> None:
-    """Page 1 template: pure official DIU Assignment Evaluation Sheet (no header/footer)."""
-    return None
+    """Page 1 template: exact official DIU Assignment Evaluation Sheet with centered CSE seal watermark."""
+    wm_path = DIU_LOGO_PATH.parent / "diu_cse_watermark.png"
+    if wm_path.exists():
+        canvas.saveState()
+        wm_sz = 355.5  # Exact 355.5pt x 355.5pt from header1.xml WordPictureWatermark2
+        wx = (PAGE_W - wm_sz) / 2.0
+        wy = (PAGE_H - wm_sz) / 2.0
+        canvas.drawImage(str(wm_path), wx, wy, width=wm_sz, height=wm_sz, preserveAspectRatio=True, mask="auto")
+        canvas.restoreState()
 
 
 def on_body_page(canvas, doc) -> None:
@@ -295,11 +317,12 @@ class DIUDocTemplate(BaseDocTemplate):
         super().__init__(filename, **kwds)
         self._pass_seen_keys: set[str] = set()
 
+        ts_w = 480.0  # Exact 9595 twips (479.75pt) table width from official DOCX top sheet
         cover_frame = Frame(
-            MARGIN_L,
-            0.48 * inch,
-            CONTENT_W,
-            PAGE_H - 0.96 * inch,
+            (PAGE_W - ts_w) / 2.0,
+            0.38 * inch,
+            ts_w,
+            PAGE_H - 0.76 * inch,
             leftPadding=0,
             rightPadding=0,
             topPadding=0,
@@ -699,33 +722,35 @@ class ReportBuilder:
 # Front Matter Builders (Page 1 Cover, Page 2 Project Insights, TOC/LOF/LOT, Abbr)
 # ---------------------------------------------------------------------------
 def build_cover_page(rb: ReportBuilder) -> None:
-    """Page 1: Exact Official DIU CSE Assignment Evaluation Sheet (Rubric-wise Top Sheet)."""
+    """Page 1: Exact Pixel-Faithful Replica of Official DIU CSE Assignment Evaluation Sheet DOCX."""
+    fn_reg, fn_bold = _register_topsheet_fonts()
     ts_blue = colors.HexColor("#DBE5F1")
     ts_rubric = colors.HexColor("#E6EEF5")
     ts_black = colors.black
+    ts_w = 480.0  # Exact 9595 twips = 479.75pt from DOCX
 
-    st_uni = ParagraphStyle("TSUni", fontName="Times-Bold", fontSize=15.0, leading=18.5, textColor=ts_black, alignment=TA_CENTER, spaceAfter=1)
-    st_dept = ParagraphStyle("TSDept", fontName="Times-Bold", fontSize=12.0, leading=15.0, textColor=ts_black, alignment=TA_CENTER, spaceAfter=1)
-    st_sheet = ParagraphStyle("TSSheet", fontName="Times-Bold", fontSize=14.5, leading=18.0, textColor=ts_black, alignment=TA_CENTER, spaceBefore=6, spaceAfter=2)
-    st_sub = ParagraphStyle("TSSub", fontName="Times-Roman", fontSize=10.5, leading=13.5, textColor=ts_black, alignment=TA_CENTER, spaceAfter=10)
-    st_lbl = ParagraphStyle("TSLbl", fontName="Times-Bold", fontSize=9.5, leading=12.5, textColor=ts_black, alignment=TA_LEFT)
-    st_cell = ParagraphStyle("TSCell", fontName="Times-Roman", fontSize=9.5, leading=12.5, textColor=ts_black, alignment=TA_LEFT)
-    st_cell_c = ParagraphStyle("TSCellC", fontName="Times-Roman", fontSize=9.5, leading=12.5, textColor=ts_black, alignment=TA_CENTER)
-    st_hdr_c = ParagraphStyle("TSHdrC", fontName="Times-Bold", fontSize=9.5, leading=12.5, textColor=ts_black, alignment=TA_CENTER)
-    st_rub_h = ParagraphStyle("TSRubH", fontName="Times-Bold", fontSize=8.0, leading=10.0, textColor=ts_black, alignment=TA_CENTER)
-    st_rub_c = ParagraphStyle("TSRubC", fontName="Times-Roman", fontSize=8.5, leading=11.0, textColor=ts_black, alignment=TA_CENTER)
-    st_sec_h = ParagraphStyle("TSSecH", fontName="Times-Bold", fontSize=10.0, leading=13.0, textColor=ts_black, alignment=TA_LEFT, spaceBefore=8, spaceAfter=4)
-    st_note = ParagraphStyle("TSNote", fontName="Times-Roman", fontSize=9.2, leading=12.8, textColor=ts_black, alignment=TA_JUSTIFY, spaceBefore=7, spaceAfter=16)
-    st_sig = ParagraphStyle("TSSig", fontName="Times-Bold", fontSize=11.0, leading=14.0, textColor=ts_black, alignment=TA_LEFT)
+    # Exact Word half-point sizes: sz=32 (16pt), sz=26 (13pt), sz=24 (12pt), sz=22 (11pt), sz=20 (10pt), sz=18 (9pt)
+    st_uni = ParagraphStyle("TSUni", fontName=fn_bold, fontSize=16.0, leading=19.0, textColor=ts_black, alignment=TA_CENTER, spaceAfter=1)
+    st_dept = ParagraphStyle("TSDept", fontName=fn_bold, fontSize=13.0, leading=15.5, textColor=ts_black, alignment=TA_CENTER, spaceAfter=1)
+    st_sheet = ParagraphStyle("TSSheet", fontName=fn_bold, fontSize=16.0, leading=19.0, textColor=ts_black, alignment=TA_CENTER, spaceBefore=8, spaceAfter=2)
+    st_sub = ParagraphStyle("TSSub", fontName=fn_reg, fontSize=9.0, leading=11.5, textColor=ts_black, alignment=TA_CENTER, spaceAfter=10)
+    st_cell = ParagraphStyle("TSCell", fontName=fn_reg, fontSize=11.5, leading=14.0, textColor=ts_black, alignment=TA_LEFT)
+    st_cell_c = ParagraphStyle("TSCellC", fontName=fn_reg, fontSize=11.5, leading=14.0, textColor=ts_black, alignment=TA_CENTER)
+    st_hdr_c = ParagraphStyle("TSHdrC", fontName=fn_bold, fontSize=12.0, leading=14.5, textColor=ts_black, alignment=TA_CENTER)
+    st_rub_h = ParagraphStyle("TSRubH", fontName=fn_bold, fontSize=9.5, leading=11.2, textColor=ts_black, alignment=TA_CENTER)
+    st_rub_c = ParagraphStyle("TSRubC", fontName=fn_reg, fontSize=10.5, leading=13.0, textColor=ts_black, alignment=TA_CENTER)
+    st_sec_h = ParagraphStyle("TSSecH", fontName=fn_bold, fontSize=10.0, leading=13.0, textColor=ts_black, alignment=TA_LEFT, spaceBefore=7, spaceAfter=4)
+    st_note = ParagraphStyle("TSNote", fontName=fn_reg, fontSize=9.8, leading=13.0, textColor=ts_black, alignment=TA_JUSTIFY, spaceBefore=6, spaceAfter=14)
+    st_sig = ParagraphStyle("TSSig", fontName=fn_bold, fontSize=12.0, leading=15.0, textColor=ts_black, alignment=TA_LEFT)
 
-    # Top centered DIU crest logo (matching 679,725 EMU from the official DOCX top sheet)
+    # Top centered DIU crest logo (exact 679,725 EMU = 53.5pt x 53.5pt from DOCX)
     topsheet_logo = DIU_LOGO_PATH.parent / "diu_topsheet_logo.png"
     logo_file = topsheet_logo if topsheet_logo.exists() else DIU_LOGO_PATH
     if logo_file.exists():
-        logo = Image(str(logo_file), width=0.76 * inch, height=0.76 * inch)
+        logo = Image(str(logo_file), width=53.5, height=53.5)
         logo.hAlign = "CENTER"
         rb.story.append(logo)
-        rb.story.append(Spacer(1, 5))
+        rb.story.append(Spacer(1, 4))
 
     rb.story.append(Paragraph(UNIVERSITY_NAME, st_uni))
     rb.story.append(Paragraph(DEPARTMENT_NAME, st_dept))
@@ -733,59 +758,58 @@ def build_cover_page(rb: ReportBuilder) -> None:
     rb.story.append(Paragraph("ASSIGNMENT EVALUATION SHEET", st_sheet))
     rb.story.append(Paragraph("Group Assessment - Individual Student Rubric-wise Marks", st_sub))
 
-    # Table 1: Course & Topic info (#DBE5F1 shaded, exact 2-column layout)
+    # Table 1: Course & Topic info (exact 9595 twips = 480pt, #DBE5F1 fill, 12pt Calibri Regular labels)
     t1_data = [
         [
-            Paragraph("<b>Course Code:</b> CSE432", st_cell),
-            Paragraph("<b>Course Title:</b> Natural Language Processing", st_cell),
+            Paragraph("Course Code: CSE432", st_cell),
+            Paragraph("Course Title: Natural Language Processing", st_cell),
         ],
         [
-            Paragraph(f"<b>Semester:</b> {SEMESTER_LABEL}", st_cell),
-            Paragraph(f"<b>Section:</b> {SECTION_LABEL}", st_cell),
+            Paragraph(f"Semester: {SEMESTER_LABEL}", st_cell),
+            Paragraph(f"Section: {SECTION_LABEL}", st_cell),
         ],
         [
-            Paragraph(f"<b>Topic/Title:</b> {PROJECT_TITLE}", st_cell),
+            Paragraph(f"Topic/Title: {PROJECT_TITLE}", st_cell),
             "",
         ],
     ]
-    t1 = Table(t1_data, colWidths=[CONTENT_W * 0.50, CONTENT_W * 0.50])
+    t1 = Table(t1_data, colWidths=[ts_w * 0.50, ts_w * 0.50])
     t1.setStyle(TableStyle([
         ("SPAN", (0, 2), (1, 2)),
         ("BACKGROUND", (0, 0), (-1, -1), ts_blue),
         ("GRID", (0, 0), (-1, -1), 0.5, ts_black),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 4.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 4.0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.0),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5.4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5.4),
     ]))
     rb.story.append(t1)
-    rb.story.append(Spacer(1, 8))
+    rb.story.append(Spacer(1, 7))
 
-    # Table 2: Submitted To (centered, matching 2600:5260 proportions from DOCX)
-    sub_w = 5.60 * inch
+    # Table 2: Submitted To (exact 7860 twips = 393pt centered, transparent data rows over CSE watermark)
+    t2_w = 393.0
     t2_data = [
         [Paragraph("Submitted To", st_hdr_c), ""],
-        [Paragraph("Teacher Name:", st_lbl), Paragraph(INSTRUCTOR_NAME, st_cell)],
-        [Paragraph("Designation:", st_lbl), Paragraph(INSTRUCTOR_DESIGNATION, st_cell)],
+        [Paragraph("Teacher Name:", st_cell), Paragraph(INSTRUCTOR_NAME, st_cell)],
+        [Paragraph("Designation:", st_cell), Paragraph(INSTRUCTOR_DESIGNATION, st_cell)],
     ]
-    t2 = Table(t2_data, colWidths=[sub_w * 0.33, sub_w * 0.67])
+    t2 = Table(t2_data, colWidths=[130.0, 263.0])
     t2.hAlign = "CENTER"
     t2.setStyle(TableStyle([
         ("SPAN", (0, 0), (1, 0)),
         ("BACKGROUND", (0, 0), (-1, 0), ts_blue),
-        ("BACKGROUND", (0, 1), (-1, -1), colors.white),
         ("GRID", (0, 0), (-1, -1), 0.5, ts_black),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 4.0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.0),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.0),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5.4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5.4),
     ]))
     rb.story.append(t2)
-    rb.story.append(Spacer(1, 8))
+    rb.story.append(Spacer(1, 7))
 
-    # Table 3: Submitted By (centered, matching 572:2593:4680 proportions from DOCX)
+    # Table 3: Submitted By (exact 7845 twips = 392.25pt centered, transparent rows over CSE watermark)
     t3_data = [
         [Paragraph("Submitted By", st_hdr_c), "", ""],
         [Paragraph("SL", st_hdr_c), Paragraph("ID", st_hdr_c), Paragraph("Name", st_hdr_c)],
@@ -796,26 +820,25 @@ def build_cover_page(rb: ReportBuilder) -> None:
             Paragraph(m["student_id"], st_cell_c),
             Paragraph(m["name"], st_cell),
         ])
-    t3 = Table(t3_data, colWidths=[sub_w * 0.08, sub_w * 0.33, sub_w * 0.59])
+    t3 = Table(t3_data, colWidths=[28.6, 129.65, 234.0])
     t3.hAlign = "CENTER"
     t3.setStyle(TableStyle([
         ("SPAN", (0, 0), (2, 0)),
         ("BACKGROUND", (0, 0), (-1, 0), ts_blue),
-        ("BACKGROUND", (0, 1), (-1, -1), colors.white),
         ("GRID", (0, 0), (-1, -1), 0.5, ts_black),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.6),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.6),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5.4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5.4),
     ]))
     rb.story.append(t3)
 
-    # Table 4: Group Members Rubric-wise Marks (exact 8-column DOCX rubric layout)
+    # Table 4: Group Members Rubric-wise Marks (exact 9607 twips = 480pt, transparent data rows over watermark)
     rb.story.append(Paragraph("Group Members Rubric-wise Marks:", st_sec_h))
     raw_cols = [558, 1919, 1316, 1218, 1435, 1103, 936, 1122]
     total_raw = sum(raw_cols)
-    rub_widths = [CONTENT_W * (c / total_raw) for c in raw_cols]
+    rub_widths = [ts_w * (c / total_raw) for c in raw_cols]
 
     t4_data = [
         [
@@ -832,8 +855,8 @@ def build_cover_page(rb: ReportBuilder) -> None:
             Paragraph("SL", st_rub_h),
             Paragraph("Student ID", st_rub_h),
             Paragraph("Relevant<br/>Knowledge(1)", st_rub_h),
-            Paragraph("Defining Problem<br/>Statement(1)", st_rub_h),
-            Paragraph("Use of Appropriate<br/>Method / Formula(2)", st_rub_h),
+            Paragraph("Defining<br/>Problem<br/>Statement(1)", st_rub_h),
+            Paragraph("Use of<br/>Appropriate<br/>Method /<br/>Formula(2)", st_rub_h),
             Paragraph("Findings/<br/>Solution(1)", st_rub_h),
             Paragraph("Total(5)", st_rub_h),
             Paragraph("Remarks", st_rub_h),
@@ -846,18 +869,17 @@ def build_cover_page(rb: ReportBuilder) -> None:
             "", "", "", "", "", "",
         ])
 
-    t4 = Table(t4_data, colWidths=rub_widths, rowHeights=[19, 35, 20, 20, 20, 20, 20])
+    t4 = Table(t4_data, colWidths=rub_widths, rowHeights=[17, 48, 20, 20, 20, 20, 20])
     t4.setStyle(TableStyle([
         ("SPAN", (0, 0), (1, 0)),
         ("SPAN", (3, 0), (5, 0)),
         ("BACKGROUND", (0, 0), (-1, 1), ts_rubric),
-        ("BACKGROUND", (0, 2), (-1, -1), colors.white),
         ("GRID", (0, 0), (-1, -1), 0.5, ts_black),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
-        ("LEFTPADDING", (0, 0), (-1, -1), 3),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.0),
+        ("LEFTPADDING", (0, 0), (-1, -1), 2.5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 2.5),
     ]))
     rb.story.append(t4)
 
@@ -867,7 +889,7 @@ def build_cover_page(rb: ReportBuilder) -> None:
         "will be assessed as a group.",
         st_note,
     ))
-    rb.story.append(Paragraph("Course Teacher Signature with Date: ________________________", st_sig))
+    rb.story.append(Paragraph("Course Teacher Signature with Date: __________________", st_sig))
 
     rb.story.append(NextPageTemplate("Body"))
     rb.story.append(PageBreak())
