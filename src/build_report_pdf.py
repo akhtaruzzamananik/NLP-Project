@@ -56,6 +56,7 @@ from src.config import (
     REPORT_DIR,
     RESULTS_DIR,
     SCREENSHOTS_DIR,
+    SECTION_LABEL,
     SEMESTER_LABEL,
     TEAM_MEMBERS,
     UNIVERSITY_NAME,
@@ -264,8 +265,8 @@ def _draw_footer(canvas, doc) -> None:
 
 
 def on_cover_page(canvas, doc) -> None:
-    """Page 1 template: NO running header, official DIU footer + page number."""
-    _draw_footer(canvas, doc)
+    """Page 1 template: pure official DIU Assignment Evaluation Sheet (no header/footer)."""
+    return None
 
 
 def on_body_page(canvas, doc) -> None:
@@ -296,9 +297,9 @@ class DIUDocTemplate(BaseDocTemplate):
 
         cover_frame = Frame(
             MARGIN_L,
-            MARGIN_B,
+            0.48 * inch,
             CONTENT_W,
-            PAGE_H - 0.65 * inch - MARGIN_B,
+            PAGE_H - 0.96 * inch,
             leftPadding=0,
             rightPadding=0,
             topPadding=0,
@@ -698,101 +699,176 @@ class ReportBuilder:
 # Front Matter Builders (Page 1 Cover, Page 2 Project Insights, TOC/LOF/LOT, Abbr)
 # ---------------------------------------------------------------------------
 def build_cover_page(rb: ReportBuilder) -> None:
-    """Page 1: Official DIU CSE Cover Page replicating ref_p01.png."""
-    s = rb.styles
-    rb.story.append(Spacer(1, 0.12 * inch))
+    """Page 1: Exact Official DIU CSE Assignment Evaluation Sheet (Rubric-wise Top Sheet)."""
+    ts_blue = colors.HexColor("#DBE5F1")
+    ts_rubric = colors.HexColor("#E6EEF5")
+    ts_black = colors.black
 
-    # Official DIU crest logo (1.18" x 1.18")
-    if DIU_LOGO_PATH.exists():
-        logo = Image(str(DIU_LOGO_PATH), width=1.18 * inch, height=1.18 * inch)
+    st_uni = ParagraphStyle("TSUni", fontName="Times-Bold", fontSize=15.0, leading=18.5, textColor=ts_black, alignment=TA_CENTER, spaceAfter=1)
+    st_dept = ParagraphStyle("TSDept", fontName="Times-Bold", fontSize=12.0, leading=15.0, textColor=ts_black, alignment=TA_CENTER, spaceAfter=1)
+    st_sheet = ParagraphStyle("TSSheet", fontName="Times-Bold", fontSize=14.5, leading=18.0, textColor=ts_black, alignment=TA_CENTER, spaceBefore=6, spaceAfter=2)
+    st_sub = ParagraphStyle("TSSub", fontName="Times-Roman", fontSize=10.5, leading=13.5, textColor=ts_black, alignment=TA_CENTER, spaceAfter=10)
+    st_lbl = ParagraphStyle("TSLbl", fontName="Times-Bold", fontSize=9.5, leading=12.5, textColor=ts_black, alignment=TA_LEFT)
+    st_cell = ParagraphStyle("TSCell", fontName="Times-Roman", fontSize=9.5, leading=12.5, textColor=ts_black, alignment=TA_LEFT)
+    st_cell_c = ParagraphStyle("TSCellC", fontName="Times-Roman", fontSize=9.5, leading=12.5, textColor=ts_black, alignment=TA_CENTER)
+    st_hdr_c = ParagraphStyle("TSHdrC", fontName="Times-Bold", fontSize=9.5, leading=12.5, textColor=ts_black, alignment=TA_CENTER)
+    st_rub_h = ParagraphStyle("TSRubH", fontName="Times-Bold", fontSize=8.0, leading=10.0, textColor=ts_black, alignment=TA_CENTER)
+    st_rub_c = ParagraphStyle("TSRubC", fontName="Times-Roman", fontSize=8.5, leading=11.0, textColor=ts_black, alignment=TA_CENTER)
+    st_sec_h = ParagraphStyle("TSSecH", fontName="Times-Bold", fontSize=10.0, leading=13.0, textColor=ts_black, alignment=TA_LEFT, spaceBefore=8, spaceAfter=4)
+    st_note = ParagraphStyle("TSNote", fontName="Times-Roman", fontSize=9.2, leading=12.8, textColor=ts_black, alignment=TA_JUSTIFY, spaceBefore=7, spaceAfter=16)
+    st_sig = ParagraphStyle("TSSig", fontName="Times-Bold", fontSize=11.0, leading=14.0, textColor=ts_black, alignment=TA_LEFT)
+
+    # Top centered DIU crest logo (matching 679,725 EMU from the official DOCX top sheet)
+    topsheet_logo = DIU_LOGO_PATH.parent / "diu_topsheet_logo.png"
+    logo_file = topsheet_logo if topsheet_logo.exists() else DIU_LOGO_PATH
+    if logo_file.exists():
+        logo = Image(str(logo_file), width=0.76 * inch, height=0.76 * inch)
         logo.hAlign = "CENTER"
         rb.story.append(logo)
-        rb.story.append(Spacer(1, 10))
+        rb.story.append(Spacer(1, 5))
 
-    rb.story.append(Paragraph(UNIVERSITY_NAME.upper(), s["cov_uni"]))
-    rb.story.append(Paragraph(DEPARTMENT_NAME.upper(), s["cov_dept"]))
-    rb.story.append(Paragraph("CSE432: Natural Language Processing Project Report", s["cov_report"]))
-    rb.story.append(Paragraph(f"Reporting Period \u2013 {SEMESTER_LABEL}", s["cov_period"]))
+    rb.story.append(Paragraph(UNIVERSITY_NAME, st_uni))
+    rb.story.append(Paragraph(DEPARTMENT_NAME, st_dept))
+    rb.story.append(Paragraph("Faculty of Science and Information Technology", st_dept))
+    rb.story.append(Paragraph("ASSIGNMENT EVALUATION SHEET", st_sheet))
+    rb.story.append(Paragraph("Group Assessment - Individual Student Rubric-wise Marks", st_sub))
 
-    rb.story.append(Paragraph("Project Identification:", s["cov_sec"]))
-
-    # Nested Group Members alignment table (all 5 members from config.py)
-    inner_w = 5.25 * inch - 14.0
-    member_rows = [
+    # Table 1: Course & Topic info (#DBE5F1 shaded, exact 2-column layout)
+    t1_data = [
         [
-            Paragraph(f"Name: <b>{m['name']}</b>", s["cov_val"]),
-            Paragraph(f"Student ID: <b>{m['student_id']}</b>", s["cov_val_r"]),
-        ]
-        for m in TEAM_MEMBERS
-    ]
-    members_tbl = Table(member_rows, colWidths=[inner_w * 0.60, inner_w * 0.40])
-    members_tbl.setStyle(TableStyle([
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-    ]))
-
-    # Nested Course Teacher row
-    teacher_tbl = Table(
-        [[
-            Paragraph(f"Name: <b>{INSTRUCTOR_NAME}</b>", s["cov_val"]),
-            Paragraph(f"Designation: {INSTRUCTOR_DESIGNATION}", s["cov_val_r"]),
-        ]],
-        colWidths=[inner_w * 0.36, inner_w * 0.64],
-    )
-    teacher_tbl.setStyle(TableStyle([
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ("TOPPADDING", (0, 0), (-1, -1), 0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-    ]))
-
-    # Certificate cell (italic DIU certification + signature rule)
-    cert_cell = [
-        Paragraph(
-            "\u201cThis is to certify that the CSE432 Natural Language Processing course project "
-            "titled as stated in Sec. I, executed by the students\u2019 group mentioned in Sec. II, "
-            "has been found satisfactory and every section of this report reflects the original "
-            "work conducted by the team.\u201d",
-            s["cov_cert"],
-        ),
-        Spacer(1, 14),
-        SignatureBlockFlowable(inner_w, "(Signature of Course Teacher & Date)"),
-    ]
-
-    cover_rows = [
-        [Paragraph("I. Project Title", s["cov_lbl"]), Paragraph(PROJECT_TITLE, s["cov_val_b"])],
-        [Paragraph("II. Group Members", s["cov_lbl"]), members_tbl],
-        [Paragraph("III. Course Teacher", s["cov_lbl"]), teacher_tbl],
-        [
-            Paragraph("IV. Course, Repo &amp; App", s["cov_lbl"]),
-            Paragraph(
-                f"<b>{COURSE_CODE}</b> &nbsp;|&nbsp; "
-                f'<a href="{REPO_URL}" color="#0D4774">{REPO_URL}</a><br/>'
-                f'<b>Live Web App:</b> <a href="{LIVE_APP_URL}" color="#0D4774">{LIVE_APP_URL}</a>',
-                s["cov_val"],
-            ),
+            Paragraph("<b>Course Code:</b> CSE432", st_cell),
+            Paragraph("<b>Course Title:</b> Natural Language Processing", st_cell),
         ],
-        [Paragraph("V. Submission Date", s["cov_lbl"]), Paragraph("December 2026", s["cov_val"])],
-        [Paragraph("VI. Certificate", s["cov_lbl"]), cert_cell],
+        [
+            Paragraph(f"<b>Semester:</b> {SEMESTER_LABEL}", st_cell),
+            Paragraph(f"<b>Section:</b> {SECTION_LABEL}", st_cell),
+        ],
+        [
+            Paragraph(f"<b>Topic/Title:</b> {PROJECT_TITLE}", st_cell),
+            "",
+        ],
     ]
-
-    cover_tbl = Table(cover_rows, colWidths=[1.65 * inch, 5.25 * inch])
-    cover_tbl.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (0, -1), ICE_BLUE),
-        ("BACKGROUND", (1, 0), (1, -1), colors.white),
-        ("GRID", (0, 0), (-1, -1), 0.5, GRID_GRAY),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("TOPPADDING", (0, 0), (-1, -1), 7),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
-        ("LEFTPADDING", (0, 0), (-1, -1), 7),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+    t1 = Table(t1_data, colWidths=[CONTENT_W * 0.50, CONTENT_W * 0.50])
+    t1.setStyle(TableStyle([
+        ("SPAN", (0, 2), (1, 2)),
+        ("BACKGROUND", (0, 0), (-1, -1), ts_blue),
+        ("GRID", (0, 0), (-1, -1), 0.5, ts_black),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 4.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
     ]))
+    rb.story.append(t1)
+    rb.story.append(Spacer(1, 8))
 
-    rb.story.append(cover_tbl)
+    # Table 2: Submitted To (centered, matching 2600:5260 proportions from DOCX)
+    sub_w = 5.60 * inch
+    t2_data = [
+        [Paragraph("Submitted To", st_hdr_c), ""],
+        [Paragraph("Teacher Name:", st_lbl), Paragraph(INSTRUCTOR_NAME, st_cell)],
+        [Paragraph("Designation:", st_lbl), Paragraph(INSTRUCTOR_DESIGNATION, st_cell)],
+    ]
+    t2 = Table(t2_data, colWidths=[sub_w * 0.33, sub_w * 0.67])
+    t2.hAlign = "CENTER"
+    t2.setStyle(TableStyle([
+        ("SPAN", (0, 0), (1, 0)),
+        ("BACKGROUND", (0, 0), (-1, 0), ts_blue),
+        ("BACKGROUND", (0, 1), (-1, -1), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, ts_black),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 4.0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.0),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+    ]))
+    rb.story.append(t2)
+    rb.story.append(Spacer(1, 8))
+
+    # Table 3: Submitted By (centered, matching 572:2593:4680 proportions from DOCX)
+    t3_data = [
+        [Paragraph("Submitted By", st_hdr_c), "", ""],
+        [Paragraph("SL", st_hdr_c), Paragraph("ID", st_hdr_c), Paragraph("Name", st_hdr_c)],
+    ]
+    for idx_m, m in enumerate(TEAM_MEMBERS, start=1):
+        t3_data.append([
+            Paragraph(str(idx_m), st_cell_c),
+            Paragraph(m["student_id"], st_cell_c),
+            Paragraph(m["name"], st_cell),
+        ])
+    t3 = Table(t3_data, colWidths=[sub_w * 0.08, sub_w * 0.33, sub_w * 0.59])
+    t3.hAlign = "CENTER"
+    t3.setStyle(TableStyle([
+        ("SPAN", (0, 0), (2, 0)),
+        ("BACKGROUND", (0, 0), (-1, 0), ts_blue),
+        ("BACKGROUND", (0, 1), (-1, -1), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, ts_black),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.6),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+    ]))
+    rb.story.append(t3)
+
+    # Table 4: Group Members Rubric-wise Marks (exact 8-column DOCX rubric layout)
+    rb.story.append(Paragraph("Group Members Rubric-wise Marks:", st_sec_h))
+    raw_cols = [558, 1919, 1316, 1218, 1435, 1103, 936, 1122]
+    total_raw = sum(raw_cols)
+    rub_widths = [CONTENT_W * (c / total_raw) for c in raw_cols]
+
+    t4_data = [
+        [
+            Paragraph("Assessment Type", st_rub_h),
+            "",
+            Paragraph("Individual (1)", st_rub_h),
+            Paragraph("Group Assessment(4)", st_rub_h),
+            "",
+            "",
+            "",
+            "",
+        ],
+        [
+            Paragraph("SL", st_rub_h),
+            Paragraph("Student ID", st_rub_h),
+            Paragraph("Relevant<br/>Knowledge(1)", st_rub_h),
+            Paragraph("Defining Problem<br/>Statement(1)", st_rub_h),
+            Paragraph("Use of Appropriate<br/>Method / Formula(2)", st_rub_h),
+            Paragraph("Findings/<br/>Solution(1)", st_rub_h),
+            Paragraph("Total(5)", st_rub_h),
+            Paragraph("Remarks", st_rub_h),
+        ],
+    ]
+    for idx_m, m in enumerate(TEAM_MEMBERS, start=1):
+        t4_data.append([
+            Paragraph(str(idx_m), st_rub_c),
+            Paragraph(m["student_id"], st_rub_c),
+            "", "", "", "", "", "",
+        ])
+
+    t4 = Table(t4_data, colWidths=rub_widths, rowHeights=[19, 35, 20, 20, 20, 20, 20])
+    t4.setStyle(TableStyle([
+        ("SPAN", (0, 0), (1, 0)),
+        ("SPAN", (3, 0), (5, 0)),
+        ("BACKGROUND", (0, 0), (-1, 1), ts_rubric),
+        ("BACKGROUND", (0, 2), (-1, -1), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, ts_black),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 3),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+    ]))
+    rb.story.append(t4)
+
+    rb.story.append(Paragraph(
+        "<b>Assessment Note</b>: Relevant Knowledge (1 mark) will be assessed individually through "
+        "questions on each student's contribution and understanding. The remaining criteria (4 marks) "
+        "will be assessed as a group.",
+        st_note,
+    ))
+    rb.story.append(Paragraph("Course Teacher Signature with Date: ________________________", st_sig))
+
     rb.story.append(NextPageTemplate("Body"))
     rb.story.append(PageBreak())
 
@@ -887,6 +963,45 @@ def build_project_insights_page(rb: ReportBuilder) -> None:
         "inside an isolated Python 3.14.6 virtual environment (global seed = 42).",
         s["footnote"],
     ))
+
+    # Prominent Project Links & Live Web Application box right on Page 2 for easy instructor access
+    rb.story.append(Spacer(1, 10))
+    rb.story.append(Paragraph("Live Web Application &amp; Project Links:", s["cov_sec"]))
+    links_rows = [
+        [
+            Paragraph("Live Web App (Streamlit)", s["cov_lbl"]),
+            Paragraph(
+                f'<a href="{LIVE_APP_URL}" color="#0D4774"><b>{LIVE_APP_URL}</b></a>',
+                s["cov_val"],
+            ),
+        ],
+        [
+            Paragraph("GitHub Repository", s["cov_lbl"]),
+            Paragraph(
+                f'<a href="{REPO_URL}" color="#0D4774"><b>{REPO_URL}</b></a>',
+                s["cov_val"],
+            ),
+        ],
+        [
+            Paragraph("Dataset Source (NVD 2025)", s["cov_lbl"]),
+            Paragraph(
+                f'<a href="{HF_DATASET_URL}" color="#0D4774">{HF_DATASET_URL}</a>',
+                s["cov_val"],
+            ),
+        ],
+    ]
+    links_tbl = Table(links_rows, colWidths=[1.85 * inch, CONTENT_W - 1.85 * inch])
+    links_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (0, -1), ICE_BLUE),
+        ("BACKGROUND", (1, 0), (1, -1), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5, GRID_GRAY),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), 6.0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 6.0),
+        ("LEFTPADDING", (0, 0), (-1, -1), 7),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+    ]))
+    rb.story.append(links_tbl)
     rb.story.append(PageBreak())
 
 
